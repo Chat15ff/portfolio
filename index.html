@@ -1,0 +1,1946 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#e7ebf0">
+  <meta name="description" content="게임 기획과 QA를 맡은 구용준의 포트폴리오. JRPG-MainGame, MJS, Limdusk, Project:Luna 사례와 작업 기록을 연결하는 Obsidian 플러그인 BetterDev를 소개합니다.">
+  <title>구용준 포트폴리오 | 게임 기획·QA·BetterDev</title>
+  <style>
+@font-face {
+  font-family: "Pretendard";
+  src: local("Pretendard Regular"), local("Pretendard-Regular");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: local("Pretendard Bold"), local("Pretendard-Bold");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --paper: #e7ebf0;
+  --surface: #fff;
+  --ink: #232c38;
+  --muted: #46536a;
+  --accent: #294e79;
+  --accent-dark: #233f60;
+  --accent-soft: #dce4ef;
+  --line: #b9c5d1;
+  --night: #26354b;
+  --focus: #3655cf;
+  --width: 1216px;
+  --gutter: clamp(18px, 4.55vw, 68px);
+  --header: 66px;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-synthesis: none;
+  line-height: 1.7;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-block-start: calc(var(--header) + env(safe-area-inset-top, 0px) + 1rem); }
+body { margin: 0; }
+body:has(dialog[open]) { overflow: hidden; }
+button, a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: #3655cf30;
+}
+button { font: inherit; color: inherit; }
+a { color: inherit; text-underline-offset: .24em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+h1, h2, h3, h4, p, li, dd, dt, td, th, figcaption { overflow-wrap: anywhere; word-break: keep-all; }
+p, dd, li, figcaption { text-wrap: pretty; }
+.nb { white-space: nowrap; }
+.project-index span, .research-intro .research-heading, .nb-balance { text-wrap: balance; }
+.caption-steps { display: block; margin-top: .3em; }
+.caption-steps > span { display: block; }
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -.048em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+p { max-width: 63ch; }
+img { display: block; width: 100%; height: auto; }
+code { font-size: .92em; }
+:not(pre) > code {
+  font-family: ui-monospace, "Cascadia Mono", "D2Coding", Consolas, monospace;
+  font-size: .86em;
+  font-weight: 600;
+  color: var(--accent-dark);
+  background: #d3dcea;
+  border: 1px solid #a9b8cc;
+  border-radius: 4px;
+  padding: .08em .4em;
+  margin-inline: .15em .04em;
+  white-space: nowrap;
+}
+@media print { :not(pre) > code { background: #eef1f6; border-color: #9aa7b8; } }
+[hidden] { display: none !important; }
+
+.wrap {
+  width: min(var(--width), calc(100% - max(var(--gutter), env(safe-area-inset-left, 0px)) - max(var(--gutter), env(safe-area-inset-right, 0px))));
+  margin-inline: auto;
+}
+.section-space { padding-block: clamp(58px, 7.3vw, 108px); }
+.skip {
+  position: fixed;
+  z-index: 10;
+  inset-block-start: calc(1rem + env(safe-area-inset-top, 0px));
+  inset-inline-start: 1rem;
+  transform: translateY(calc(-100% - 2rem - env(safe-area-inset-top, 0px)));
+  background: var(--accent-dark);
+  color: white;
+  padding: .55rem .85rem;
+  border-radius: 5px;
+}
+.skip:focus, .skip:hover { color: white; }
+.skip:focus { transform: none; }
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 4;
+  padding-block-start: env(safe-area-inset-top, 0px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  min-height: var(--header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.25rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.brand span { color: var(--muted); font-size: .82rem; font-weight: 400; }
+.site-header nav { display: flex; gap: clamp(.5rem, 1.85vw, 1.95rem); align-items: center; }
+.site-header nav a {
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: .24rem;
+  font-size: .94rem;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header nav a:hover { color: var(--accent); text-decoration: underline; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2rem, 5.7vw, 5.15rem);
+  padding-block: clamp(64px, 6.2vw, 96px) clamp(54px, 5.55vw, 80px);
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow { font-size: .88rem; font-weight: 700; color: var(--accent); }
+.hero h1 {
+  margin-block: .95rem 1.15rem;
+  font-size: clamp(2.22rem, 4vw, 3.75rem);
+  letter-spacing: -.062em;
+  line-height: 1.16;
+}
+.hero h1 span { display: block; }
+.hero-intro { font-size: clamp(1rem, 1.35vw, 1.13rem); color: var(--muted); max-width: 50ch; }
+.hero-links { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.2rem; margin-top: 1.65rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: .55rem 1.16rem;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.primary { background: var(--accent); color: white; }
+.primary:hover { background: var(--accent-dark); color: white; }
+.text-link { font-weight: 700; }
+.hero-links .text-link, .footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.feature-card {
+  min-width: 0;
+  background: var(--night);
+  color: #f6f8ff;
+  padding: clamp(14px, 1.75vw, 24px) clamp(10px, 1.3vw, 18px);
+  border-radius: 14px;
+  box-shadow: 0 16px 30px -22px #18213b85;
+  text-decoration: none;
+}
+.feature-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .2rem .9rem;
+  margin-bottom: .95rem;
+}
+.feature-heading strong { font-size: clamp(1.62rem, 2.5vw, 2.4rem); letter-spacing: -.05em; line-height: 1.15; }
+.feature-heading span { color: #d5defa; font-size: .85rem; }
+.feature-image {
+  background: #242832;
+  border: 1px solid #52607e;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.feature-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .2rem .8rem;
+  flex-wrap: wrap;
+  margin-top: .85rem;
+  color: #d5defa;
+  font-size: .88rem;
+}
+.feature-action { color: #f6f8ff; font-weight: 700; }
+.feature-action:hover { text-decoration: underline; }
+
+.section-heading h2 { font-size: clamp(2.1rem, 3.55vw, 3.7rem); }
+.section-heading .eyebrow + h2 { margin-top: .38rem; }
+.section-heading > p:not(.eyebrow) { margin-top: .95rem; color: var(--muted); }
+.projects { padding-block-start: clamp(46px, 5.1vw, 73px); }
+.project-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.project-index a {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: .18rem;
+  padding: .95rem 2.1rem .95rem 1.12rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.project-index a::after {
+  position: absolute;
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  inset-inline-end: .95rem;
+  inset-block-start: 1.58rem;
+  border-block-start: 1.5px solid var(--accent);
+  border-inline-end: 1.5px solid var(--accent);
+  transform: rotate(45deg);
+}
+.project-index a + a { border-inline-start: 1px solid var(--line); }
+.project-index a:hover { background: var(--accent-soft); }
+.project-index a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.project-index a:focus-visible { outline-offset: -4px; z-index: 1; }
+.project-index strong { font-size: 1.06rem; line-height: 1.4; }
+.project-index span { font-size: .89rem; color: var(--muted); word-break: keep-all; }
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem clamp(2rem, 6vw, 5.75rem);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(38px, 5.75vw, 82px);
+}
+.project:last-child { padding-bottom: 0; border-bottom: 0; }
+.project h3 { font-size: clamp(2rem, 3.4vw, 3.42rem); margin-top: .25rem; }
+.metadata { color: var(--muted); font-size: .91rem; margin-top: .6rem; }
+.lead { font-size: 1.1rem; font-weight: 700; margin-block: 1rem .6rem; }
+.project-context { min-width: 0; }
+.project-outcome { color: var(--accent-dark); font-weight: 700; }
+.project-body .project-outcome { margin-top: .9rem; }
+.project-wide .project-outcome, .media-pair { grid-column: 1 / -1; }
+.media-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05rem; }
+
+.stat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  align-items: baseline;
+}
+.stat strong {
+  color: var(--accent);
+  font-size: clamp(3.05rem, 6.5vw, 5.55rem);
+  line-height: 1;
+  letter-spacing: -.085em;
+  font-variant-numeric: tabular-nums;
+}
+.stat span { font-weight: 700; font-size: 1.05rem; }
+.stat-block {
+  background: var(--accent-soft);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0 9px 9px 0;
+  padding: clamp(1rem, 2.3vw, 1.85rem);
+}
+.status-note { color: var(--ink); font-size: .93rem; margin-block: .7rem .85rem; }
+.status-note code { background: var(--surface); padding: .12rem .38rem; border-radius: 4px; }
+
+.records > div {
+  display: grid;
+  grid-template-columns: minmax(6.2rem, .36fr) minmax(0, 1fr);
+  gap: .25rem .8rem;
+  border-top: 1px solid var(--line);
+  padding-block: .8rem;
+}
+.records dt { color: var(--accent-dark); font-weight: 700; word-break: keep-all; }
+.project-body .records { margin-top: 1.05rem; }
+
+.evidence { min-width: 0; }
+.evidence img { background: #232831; }
+.image-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  cursor: zoom-in;
+}
+.image-button:not(:disabled):hover { border-color: var(--focus); }
+.image-button:disabled { cursor: inherit; }
+.image-button:disabled .zoom-label { display: none; }
+.zoom-label {
+  position: absolute;
+  inset-inline-end: .62rem;
+  inset-block-end: .62rem;
+  background: #f8f9ff;
+  color: #1c2a56;
+  border: 1px solid #a2b0d2;
+  border-radius: 5px;
+  padding: .15rem .55rem;
+  font-size: .83rem;
+  font-weight: 700;
+}
+.image-button:hover .zoom-label { background: #dce4ef; }
+figcaption { margin-top: .57rem; color: var(--muted); font-size: .91rem; }
+figcaption a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -.45rem; }
+
+.betterdev {
+  background: var(--night);
+  color: #f6f8ff;
+  --muted: #d0d9ef;
+  --accent: #bbcaff;
+  --line: #4b5876;
+  --focus: #d5deff;
+}
+.research-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 1.65rem clamp(2rem, 6vw, 5.75rem);
+}
+.research-diagram img { border: 1px solid var(--line); border-radius: 8px; }
+.research-intro h2 { font-size: clamp(2.8rem, 5vw, 4.95rem); }
+.research-intro .research-heading { font-size: clamp(1.21rem, 2.15vw, 1.72rem); font-weight: 700; color: inherit; line-height: 1.45; }
+.research-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: .2rem;
+  margin-top: clamp(2.35rem, 4.2vw, 3.9rem);
+  border-bottom: 1px solid var(--line);
+}
+.research-nav a {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: .55rem .22rem;
+  border-bottom: 3px solid transparent;
+  border-radius: 6px 6px 0 0;
+  color: var(--muted);
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: .96rem;
+  font-weight: 700;
+}
+.research-nav a:hover { color: #fff; background: #243252; }
+.research-nav a[aria-selected="true"] {
+  color: #fff;
+  background: #29385b;
+  border-color: var(--accent);
+}
+.research-nav a:focus-visible { outline-offset: -4px; }
+.research-panel {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.19fr);
+  gap: 1.25rem clamp(2rem, 5vw, 5rem);
+  margin-top: 1.6rem;
+}
+.research-panel h3, .comparison h3 { font-size: clamp(1.45rem, 2.38vw, 2.25rem); }
+.research-panel p { margin-top: .74rem; color: var(--muted); }
+.research-panel .screen-note {
+  border-inline-start: 2px solid #93a8ef;
+  padding-inline-start: .8rem;
+  font-size: .96rem;
+}
+
+.usage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: 1.55rem clamp(2rem, 5vw, 5rem);
+  margin-top: 1.7rem;
+}
+.comparison {
+  background: var(--accent-soft);
+  padding: clamp(18px, 2.8vw, 34px);
+  border-radius: 9px;
+}
+.comparison h3 { margin-block: .35rem 1.25rem; font-size: clamp(1.42rem, 2.4vw, 2.12rem); }
+.chart-row + .chart-row { margin-top: .8rem; }
+.chart-row > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .12rem .5rem;
+  font-variant-numeric: tabular-nums;
+}
+.bar-track { display: block; height: 8px; margin-top: .32rem; border-radius: 6px; background: #d0d9ee; }
+.bar { display: block; height: 100%; border-radius: inherit; }
+.manual { width: 100%; background: #5c6c8a; }
+.assisted { width: calc(170 / 240 * 100%); background: var(--accent); }
+.comparison > p:last-child { color: var(--muted); font-size: .91rem; margin-top: 1.15rem; }
+.cost-note { margin-top: 1.5rem; }
+
+.experience { background: #e9edf5; }
+.experience-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1rem clamp(2rem, 6vw, 5.75rem);
+  margin-top: 1.65rem;
+}
+.site-footer { border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.footer, .footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.footer { justify-content: space-between; padding-block: .7rem; }
+.footer span { font-weight: 700; }
+.footer a { overflow-wrap: anywhere; }
+
+dialog {
+  width: min(calc(100% - 1.5rem), 1360px);
+  max-width: none;
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - max(.75rem, env(safe-area-inset-top, 0px)) - max(.75rem, env(safe-area-inset-bottom, 0px)));
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #65769b;
+  border-radius: 10px;
+  color: #f6f8ff;
+  background: var(--night);
+  color-scheme: dark;
+  --focus: #d5deff;
+  overscroll-behavior: contain;
+}
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: #11192ddc; }
+.viewer-bar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .35rem .8rem;
+  padding: .6rem .78rem;
+  border-bottom: 1px solid #53617e;
+}
+.viewer-bar h2 { flex: 1 1 18rem; font-size: 1rem; line-height: 1.4; letter-spacing: -.025em; text-wrap: pretty; }
+.viewer-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.viewer-actions button {
+  min-height: 44px;
+  border: 1px solid #8393b5;
+  border-radius: 5px;
+  padding: .3rem .65rem;
+  background: #243252;
+  cursor: pointer;
+  font-size: .92rem;
+}
+.viewer-actions button:hover { background: #35466e; }
+.viewer-actions button[aria-pressed="true"] { background: #d9e2ff; color: #26354b; }
+.viewer-image { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.viewer-image:focus-visible { outline-offset: -3px; }
+.viewer-image img { object-fit: contain; max-width: 100%; max-height: 78vh; max-height: 78dvh; }
+.viewer-image.original img { max-height: none; max-width: none; width: auto; }
+
+@media (max-width: 900px) {
+  .hero { gap: 1.35rem; }
+  .project { gap: 1.2rem 1.75rem; }
+  .project-index a { padding-inline: .8rem 1.65rem; }
+  .project-index a::after { inset-inline-end: .72rem; }
+  .records > div { grid-template-columns: minmax(0, 1fr); gap: .12rem; }
+}
+
+@media (max-width: 680px) {
+  :root { --header: 56px; }
+  .brand span { display: none; }
+  .header-inner { gap: .15rem .5rem; }
+  .site-header nav { gap: .3rem; }
+  .site-header nav a { font-size: .84rem; }
+  .hero { grid-template-columns: 1fr; padding-block: 2.7rem 2rem; gap: 1.55rem; }
+  .hero h1 { font-size: clamp(1.88rem, 7.7vw, 3.24rem); }
+  .hero-links { margin-top: 1.1rem; }
+  .project-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-index a:nth-child(odd) { border-inline-start: 0; }
+  .project-index a:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .project, .research-intro, .research-panel, .usage-grid, .experience-grid { grid-template-columns: 1fr; }
+  .media-pair { grid-template-columns: 1fr; }
+  .project { gap: 1.05rem; }
+  .research-nav a { font-size: .87rem; }
+  .experience-grid { gap: 0; }
+}
+
+@media (max-width: 310px) {
+  :root { --header: 0px; }
+  .site-header { position: relative; }
+  .header-inner, .site-header nav { flex-wrap: wrap; }
+  .site-header nav { padding-bottom: .25rem; }
+}
+
+@media print {
+  :root { --paper: white; --line: #aab1be; }
+  body:has(dialog[open]) { overflow: visible; }
+  .site-header, .hero-links, .hero-feature, .research-nav, .zoom-label, dialog, .skip { display: none !important; }
+  .wrap { width: 100%; }
+  .hero, .section-space { padding-block: 20px; }
+  .hero { grid-template-columns: 1fr; }
+  h2, h3 { break-after: avoid; }
+  figure, .comparison { break-inside: avoid; }
+  .project { padding-block: 18px; }
+  .betterdev {
+    color: var(--ink);
+    background: white;
+    --muted: #46536a;
+    --accent: #233f60;
+    --line: #aab1be;
+  }
+  .research-panel[hidden] { display: grid !important; }
+}
+
+/* Evidence panels share the same type scale and image treatment in each project. */
+:root {
+  --surface: #f7f9fb;
+  --muted: #47566a;
+  --accent-soft: #dae3ee;
+}
+body { background: var(--paper); }
+main { min-width: 0; }
+h4 {
+  margin: 0;
+  line-height: 1.4;
+  letter-spacing: -.035em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.feature-card { --focus: #c7ddff; }
+.feature-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; }
+.feature-heading .feature-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .4rem;
+  color: #fff;
+  font-size: .92rem;
+}
+.hero-slide + .hero-slide { margin-top: 1.4rem; }
+.carousel-ready .feature-stage {
+  --arrow-width: 44px;
+  --arrow-gap: 4px;
+  display: grid;
+  grid-template-columns: var(--arrow-width) minmax(0, 1fr) var(--arrow-width);
+  column-gap: var(--arrow-gap);
+  align-items: center;
+  container-type: inline-size;
+}
+.carousel-ready .hero-slides { display: grid; }
+.carousel-ready .hero-slide { grid-area: 1 / 1; min-width: 0; margin: 0; }
+.carousel-ready .hero-slide[aria-hidden="true"] { visibility: hidden; }
+@media (max-width: 680px) {
+  .hero-feature { margin-inline: calc(10px - var(--gutter)); }
+  .feature-heading { margin-bottom: .5rem; }
+}
+.feature-image { aspect-ratio: 16 / 9; }
+.feature-image img { height: 100%; object-fit: contain; }
+.hero-slide figcaption {
+  display: grid;
+  gap: .22rem;
+  margin: .8rem 0 0;
+  min-height: 3.6rem;
+  color: #e4ecf5;
+  line-height: 1.5;
+}
+.hero-slide figcaption strong { font-size: 1.02rem; color: white; }
+.slide-arrow {
+  display: grid;
+  place-items: center;
+  width: var(--arrow-width);
+  height: 48px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: #bdc7d3;
+  cursor: pointer;
+}
+@supports (width: 1cqi) {
+  .slide-arrow {
+    align-self: start;
+    margin-block-start: max(0px, calc((100cqi - 2 * (var(--arrow-width) + var(--arrow-gap))) * 9 / 32 - 24px));
+  }
+}
+.slide-arrow:hover { background: #394c65; color: white; }
+.slide-arrow:focus-visible { outline-offset: -3px; }
+.slide-arrow::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid currentColor;
+  border-top: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.slide-arrow[data-slide="prev"]::before { transform: rotate(-135deg); }
+.slide-position {
+  display: block;
+  margin-top: .6rem;
+  text-align: right;
+  color: #cad6e7;
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-ready[data-interacted] .hero-slide[aria-hidden="false"] { animation: appear .24s ease-out; }
+  @keyframes appear { from { opacity: .48; } to { opacity: 1; } }
+}
+.case { display: block; }
+.jrpg-footage { width: 100%; margin-top: 1.9rem; }
+.jrpg-footage video { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--night); }
+.jrpg-footage figcaption { margin-top: .45rem; font-size: .92rem; color: var(--muted); }
+.case-head {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 1.4rem clamp(1.75rem, 4.2vw, 4rem);
+}
+.case-head:has(.case-heading:only-child) { display: block; }
+.case-heading { min-width: 0; }
+.case-intro { color: var(--ink); margin-top: 1.05rem; max-width: 62ch; }
+.case-head:has(.case-heading:only-child) .case-intro { max-width: 72ch; }
+.field-note {
+  border-left: 3px solid #59728e;
+  padding: 0 0 0 clamp(1rem, 2.5vw, 2.1rem);
+}
+.field-note h4, .case-panel h4 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+.field-note p, .case-copy > p, .flow-head p { margin-top: .72rem; }
+.field-note .retro {
+  padding-top: .75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .94rem;
+}
+.retro strong { display: inline-block; margin-right: .4rem; }
+.source-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-top: .7rem; }
+.source-links a, .trailer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .91rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  text-underline-offset: .28em;
+}
+.source-links a:hover, .trailer a:hover { color: #0b497f; }
+.case-nav {
+  display: flex;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  margin-top: 1.65rem;
+}
+.case-nav a {
+  display: grid;
+  place-items: center;
+  min-width: 3.45rem;
+  min-height: 46px;
+  padding: .44rem clamp(.55rem, 1.75vw, 1.55rem);
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: .95rem;
+  text-decoration: none;
+}
+.case-nav a:hover { background: #d5dee9; color: var(--ink); }
+.case-nav a[aria-selected="true"] { color: var(--accent-dark); border-color: var(--accent); }
+.case-nav a:focus-visible { outline-offset: -3px; }
+.case-panel { margin-top: 1.5rem; }
+.case-spread {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: 1.3rem clamp(1.65rem, 4vw, 3.8rem);
+}
+.case-media { min-width: 0; }
+.case-media figure + figure { margin-top: 1.3rem; }
+.case-media figcaption, .luna-slot figcaption { line-height: 1.55; }
+.file-tree {
+  margin: 1rem 0 0;
+  padding: .85rem 1rem;
+  border-left: 2px solid #90a0b3;
+  background: #dce3eb;
+  color: #23384c;
+  font: .84rem/1.65 Consolas, "Malgun Gothic", monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.file-tree code { font-size: inherit; }
+.workflow {
+  list-style: decimal-leading-zero inside;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 1.15rem 0 0;
+  gap: 1.1rem 1.7rem;
+}
+.workflow li { border-top: 1px solid #a6b4c5; padding: .85rem 0 0; }
+.workflow li::marker { color: var(--accent); font-weight: 700; font-size: .86rem; }
+.workflow strong { margin-inline-start: .15rem; font-size: 1.03rem; }
+.workflow li strong::after { content: ""; display: block; margin-bottom: .4rem; }
+.trailer { align-self: end; justify-self: end; }
+.luna-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin-top: 1.7rem; }
+.luna-slot h4 { font-size: 1.13rem; margin-bottom: .65rem; }
+.luna-slot .image-button { aspect-ratio: 16 / 9; background: var(--night); }
+.luna-slot .image-button img { height: 100%; object-fit: contain; }
+.luna-slot video { display: block; width: 100%; height: auto; }
+.clip-origin { margin: 1.6rem 0 0; max-width: none; color: var(--muted); font-size: .94rem; }
+.clip-origin + .luna-slots { margin-top: .85rem; }
+.clip video { aspect-ratio: 16 / 9; border-radius: 6px; background: var(--night); }
+.clip-detail { border-top: 1px solid var(--line); margin-top: .85rem; }
+.clip-detail summary {
+  padding: .55rem 0;
+  min-height: 44px;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: .89rem;
+}
+.clip-detail summary:hover { text-decoration: underline; }
+.clip-transcript { padding-inline-start: 1.35rem; font-size: .9rem; line-height: 1.65; }
+.clip-transcript li + li { margin-top: .45rem; }
+.provenance, .usage-note { color: var(--muted); font-size: .93rem; margin-top: .95rem; }
+.research-nav a[aria-selected="true"] { background: #384c65; border-color: #cadcf2; }
+.research-nav a:hover { background: #33465e; }
+.betterdev { --muted: #d4deea; --line: #66788e; --accent: #d2e3f8; }
+.comparison { background: var(--surface); }
+.view-title { font-size: 1.27rem; }
+.usage-grid { margin-top: 1rem; }
+.usage-note { max-width: 85ch; }
+.scope-note { max-width: 75ch; color: var(--muted); margin-top: .6rem; }
+.tables { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.8rem; margin-top: 1.25rem; }
+.tables table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: .93rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+}
+.tables caption { padding-bottom: .5rem; text-align: left; color: var(--accent-dark); font-weight: 700; }
+.tables th, .tables td { padding: .68rem .55rem; text-align: end; border-bottom: 1px solid var(--line); }
+.tables tr > :first-child { text-align: start; }
+.tables thead { background: #d6dfe9; color: var(--ink); word-break: keep-all; }
+.tables tr:last-child > * { font-weight: 700; }
+.experience { background: #dbe2ea; }
+.experience-list { margin-top: 1.5rem; }
+.experience-list > div { grid-template-columns: minmax(8rem, .24fr) minmax(0, 1fr); }
+.career {
+  margin-top: clamp(2rem, 5vw, 4.5rem);
+  border-top: 1px solid #a5b4c5;
+  padding-top: clamp(2rem, 4vw, 3.6rem);
+  display: grid;
+  grid-template-columns: minmax(10rem, .32fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+}
+.profile img { max-width: 200px; border-radius: 6px; }
+.profile strong, .profile span { display: block; }
+.profile strong { margin-top: .75rem; font-size: 1.25rem; }
+.profile span { color: var(--muted); font-size: .91rem; }
+.timeline h3 { font-size: clamp(1.6rem, 2.55vw, 2.5rem); }
+.timeline dl { margin-top: 1.1rem; }
+.timeline dl > div {
+  display: grid;
+  grid-template-columns: minmax(9.7rem, .48fr) minmax(0, 1fr);
+  gap: .25rem 1.1rem;
+  padding: .75rem 0;
+  border-top: 1px solid #adbac9;
+}
+.timeline dt { color: var(--muted); font-size: .89rem; font-variant-numeric: tabular-nums; }
+.timeline dd { font-size: .95rem; }
+.timeline dd strong { display: block; font-size: 1rem; }
+@media (max-width: 920px) {
+  .tables { grid-template-columns: 1fr; }
+  .luna-slots { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .case-head, .case-spread, .luna-slots, .workflow { grid-template-columns: 1fr; }
+  .trailer { justify-self: start; }
+  .hero-slide figcaption { min-height: 4rem; }
+  .case-nav a { flex: 1; min-width: 0; }
+  .career { grid-template-columns: 1fr; }
+  .profile { display: flex; gap: 1.05rem; align-items: end; }
+  .profile img { width: clamp(85px, 24vw, 140px); }
+  .timeline dl > div, .experience-list > div { grid-template-columns: 1fr; }
+  .field-note { padding-left: .92rem; }
+  .tables table { font-size: .85rem; }
+  .tables th, .tables td { padding: .6rem .38rem; }
+}
+@media (max-width: 430px) {
+  .site-header nav { gap: .08rem; }
+  .site-header nav a { min-width: 32px; padding-inline: .16rem; font-size: .81rem; }
+  .header-inner { gap: .15rem; }
+  .brand { font-size: 1rem; }
+  .viewer-actions { gap: .2rem; }
+  .viewer-actions button { padding-inline: .45rem; }
+}
+@media print {
+  :root { font-size: 10.5pt; line-height: 1.5; }
+  :focus-visible { outline: none; }
+  body, .experience, .betterdev, .file-tree, .comparison, .tables table { background: white; color: #172335; }
+  .betterdev { --accent: #233f60; --muted: #3b4756; --line: #aab1be; }
+  .case-nav { display: none !important; }
+  .case-panel[hidden] { display: block !important; }
+  .case-panel { border-top: 1px solid #aab1be; margin-top: 14pt; padding-top: 8pt; }
+  .case-head, .case-spread, .research-panel, .usage-grid, .research-intro, .tables { display: block; }
+  .research-panel[hidden] { display: block !important; }
+  .case-head { break-inside: avoid; }
+  .case-media { margin-top: .8rem; }
+  .case-media figure + figure { margin-top: .7rem; }
+  .image-button { width: auto; max-width: 100%; border: 1px solid #abb4bf; }
+  .evidence img { width: auto; max-width: 100%; height: auto; max-height: 64mm; object-fit: contain; }
+  .field-note { margin-top: .8rem; }
+  .project, .section-space { padding-block: 15pt; }
+  .hero { padding-block: 8pt; }
+  .hero h1 { font-size: 24pt; }
+  .case-panel h4, h4, .view-title { font-size: 13.5pt; break-after: avoid; }
+  .case h3, .section-heading h2, .research-intro h2 { font-size: 20pt; }
+  .luna-slots { display: block; }
+  .luna-slot { margin-top: 9pt; break-inside: avoid; }
+  .workflow { display: block; }
+  .workflow li { padding-top: 4pt; margin-top: 4pt; break-inside: avoid; }
+  .luna-slot .image-button { aspect-ratio: auto; }
+  .luna-slot .image-button img { height: auto; }
+  .career { grid-template-columns: 35mm 1fr; }
+  .profile { display: block; }
+  .profile img { width: 33mm; }
+  .tables table { margin-bottom: .8rem; }
+  figcaption, .metadata, .source-links { font-size: 9pt; }
+  .source-links a { min-height: 0; }
+  .luna-slot video { display: none; }
+  .clip-origin, .clip figcaption { color: #23384c; }
+  .clip-detail::details-content { display: block; content-visibility: visible; }
+  .clip-detail summary, .clip-transcript { display: none; }
+  table, figure, .timeline dl > div { break-inside: avoid; }
+}
+
+
+
+/* Deck cover, scaled to the available column. */
+@font-face {
+  font-family: "Portfolio Cover";
+  src: url("assets/01-a76fd5af4f.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Portfolio Cover";
+  src: url("assets/02-27476e8fb0.woff") format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+.hero-copy { container-type: inline-size; }
+.hero h1 {
+  font-family: "Portfolio Cover", "Pretendard", sans-serif;
+  font-size: clamp(2rem, 13cqi, 53.25pt);
+  line-height: 1.07;
+  letter-spacing: 0;
+  color: #191d1b;
+}
+.hero h1 span:first-child, .hero-intro { color: #174d38; }
+.hero-intro {
+  font-family: "Portfolio Cover", "Pretendard", "Malgun Gothic", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 4.4cqi, 17.25pt);
+}
+.experience .section-space { padding-block: clamp(2rem, 4.6vw, 4.3rem); }
+.experience .section-heading h2 { font-size: clamp(1.65rem, 3.1vw, 2.6rem); }
+.experience-list { margin-top: 1.1rem; }
+.experience-list > div { padding-block: .6rem; }
+.career { margin-top: 1.7rem; padding-top: 1.5rem; }
+.timeline h3 { font-size: clamp(1.45rem, 2.1vw, 1.95rem); }
+.timeline dl { margin-top: .65rem; }
+.timeline dl > div { padding-block: .52rem; }
+/* BetterDev · AI 사용 / 아키텍처 탭 */
+.bd-doc { margin-top: 1.6rem; }
+.bd-doc[hidden] { display: none; }
+.bd-doc-head h3 { font-size: clamp(1.45rem, 2.38vw, 2.25rem); }
+.bd-doc-head p { margin-top: .74rem; max-width: none; color: var(--muted); }
+.bd-block {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 1.25rem clamp(1.75rem, 4vw, 4rem);
+  margin-top: 1.7rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.bd-block-text { grid-template-columns: minmax(0, 1fr); }
+.bd-block-text .bd-facts { max-width: none; }
+/* 기본 배율: 원본의 80% */
+@media screen and (min-width: 900px) { html { zoom: .8; } }
+.bd-block h4, .arch h4 { font-size: clamp(1.12rem, 1.6vw, 1.38rem); line-height: 1.4; }
+.bd-facts { margin: 1rem 0 0; }
+.bd-facts > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem .9rem; padding-block: .55rem; border-top: 1px solid var(--line); }
+.bd-facts > div:first-child { border-top: 0; padding-top: 0; }
+.bd-facts dt { font-weight: 700; font-size: .93rem; }
+.bd-facts dd { color: var(--muted); font-size: .96rem; }
+.bd-list { margin: .9rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+.bd-list li + li { margin-top: .45rem; }
+.bd-copy .screen-note { margin-top: 1.1rem; border-inline-start: 2px solid #93a8ef; padding-inline-start: .8rem; font-size: .95rem; color: var(--muted); }
+.arch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin-top: 1.9rem; }
+.arch { border-top: 1px solid var(--line); padding-top: 1.2rem; min-width: 0; }
+.arch-tree { margin: .9rem 0 0; padding: .35rem .95rem; border-radius: 8px; background: #dce3eb; color: #23384c; }
+.arch-tree > div { padding-block: .55rem; border-top: 1px solid #b9c5d1; }
+.arch-tree > div:first-child { border-top: 0; }
+.arch-tree dt { font-size: .9rem; }
+.arch-tree dd { margin-top: .22rem; font-size: .9rem; line-height: 1.55; color: #33465e; }
+.arch-tree code { background: #f3f6fa; }
+.bd-limit { margin-top: 1.4rem; max-width: none; color: var(--muted); font-size: .94rem; }
+@media (max-width: 1080px) { .arch-grid { grid-template-columns: 1fr; } }
+@media (max-width: 920px) { .bd-block { grid-template-columns: 1fr; } }
+@media print { .bd-doc[hidden] { display: block !important; } .bd-block, .arch-grid { display: block; } .arch { margin-top: 10pt; } }
+/* 프로필·이력이 먼저 오고, 맡아온 일이 그 아래에 온다 */
+.profile span .nb { display: inline; }
+.profile .name-en { margin-top: .1rem; margin-bottom: .3rem; font-size: .84rem; font-weight: 600; letter-spacing: .12em; color: var(--ink); }
+/* 넓은 화면에서는 문장 단위로 줄을 나눈다 */
+.sent > span { display: inline; }
+@media (min-width: 900px) {
+  .sent > span { display: block; }
+  .case-head:has(.case-heading:only-child) .case-intro.sent { max-width: none; }
+  .case-panel .flow-head p { max-width: none; }
+  .betterdev .usage-panel .section-heading p, .betterdev .usage-panel .usage-note, .betterdev .usage-panel .scope-note { max-width: none; }
+}
+.experience .career { margin-top: 0; border-top: 0; padding-top: 0; }
+.experience .career + .section-heading { margin-top: 1.7rem; border-top: 1px solid #a5b4c5; padding-top: 1.5rem; }
+
+.tracker-sheet { margin: 1.25rem 0; }
+.mjs-pair, .scene-grid { display: grid; align-items: start; gap: 1.35rem; }
+.mjs-pair { grid-template-columns: 1.08fr 1fr; }
+.archive-note { margin-top: 1.15rem; color: var(--muted); font-size: .94rem; }
+.dashboard-record, .wiki-example { border-top: 1px solid var(--line); margin-top: 1.6rem; padding-top: 1.5rem; }
+@media (min-width: 681px) {
+  #limdusk .case-head, #limdusk .case-spread, .dashboard-record { align-items: center; }
+}
+
+.gameplay-frame { position: relative; }
+.gameplay-frame > iframe, .gameplay-poster {
+  display: block; width: 100%; aspect-ratio: 16 / 9;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--night);
+}
+.gameplay-frame iframe { min-height: 200px; }
+.gameplay-poster { position: relative; overflow: hidden; cursor: pointer; padding: 0; }
+.gameplay-poster img { height: 100%; object-fit: contain; }
+.gameplay-play {
+  position: absolute; display: grid; place-items: center; inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%); width: 3.55rem; height: 3.55rem; padding-left: .12rem;
+  border: 1px solid #ffffffc2; border-radius: 50%; background: #142234e6; color: #fff; font-size: 1.29rem;
+}
+.gameplay-poster:hover .gameplay-play, .gameplay-poster:focus-visible .gameplay-play { background: #203e62; }
+.gameplay figcaption, .gameplay-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .85rem; }
+.gameplay figcaption { justify-content: space-between; margin-top: .25rem; }
+.gameplay-actions > * { min-height: 44px; margin: 0; }
+.gameplay-actions button { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .24em; font-size: inherit; cursor: zoom-in; }
+.gameplay-actions button:disabled { display: none; }
+.gameplay-actions button:hover { color: var(--accent); }
+.gameplay-hint { font-size: .85rem; color: var(--muted); margin-top: .25rem; }
+#luna .trailer { margin-top: .5rem; justify-self: auto; }
+.scene-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.scene-grid h5 { margin: .5rem 0; font-size: 1rem; }
+.scene-grid figcaption { line-height: 1.55; }
+
+.usage-panel {
+  margin-top: 1.55rem; background: var(--paper); color: var(--ink);
+  --muted: #47566a; --line: #b9c5d1; --accent: #294e79; --focus: #3655cf;
+  padding: clamp(.85rem, 2.5vw, 2rem); border-radius: 6px;
+}
+.usage-panel .section-heading h3 { font-size: clamp(1.42rem, 2.38vw, 2.15rem); }
+.usage-panel .section-heading p { max-width: 76ch; color: var(--muted); }
+.usage-panel .case-nav { margin-top: .85rem; }
+.usage-panel th, .usage-panel td { overflow-wrap: anywhere; }
+@media (max-width: 920px) { .scene-grid { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .mjs-pair { grid-template-columns: minmax(0,1fr); }
+  .usage-panel { margin-inline: -.5rem; padding-inline: .7rem; }
+}
+@media print {
+  .hero-copy { container-type: normal; }
+  .hero h1 { font-size: 29pt; }
+  .hero-intro { font-size: 13pt; }
+  .experience .section-space { padding-block: 15pt; }
+  .career { margin-top: 12pt; padding-top: 10pt; }
+  .gameplay-play, .gameplay-actions button, .gameplay-frame iframe, .gameplay-hint { display: none !important; }
+  #history[hidden], .gameplay-poster[hidden] { display: block !important; }
+  .usage-panel { background: white; padding: 0; }
+  .scene-grid { display: block; }
+  .scene-grid > section { break-inside: avoid; }
+  .clip-detail .clip-transcript { display: block; }
+  .gameplay-poster { width: auto; max-width: 100%; max-height: 64mm; aspect-ratio: auto; border: 0; background: none; }
+  .gameplay-poster img { width: auto; max-height: 64mm; }
+  .tracker-sheet img { max-height: 50mm; }
+  .mjs-pair { display: grid; }
+}
+
+
+/* Cover font license
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name 'Pretendard'.
+
+Copyright 2014-2021 Adobe (http://www.adobe.com/),
+with Reserved Font Name 'Source'.
+Source is a trademark of Adobe in the United States and/or other countries.
+
+Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter),
+with Reserved Font Name 'Inter'.
+
+Copyright 2021 The M+ FONTS Project Authors (https://github.com/coz-m/MPLUS_FONTS),
+with Reserved Font Name 'M PLUS 1'.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+</style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">구용준 <span lang="en">Portfolio</span></a>
+      <nav aria-label="포트폴리오">
+        <a href="#experience">경험</a>
+        <a href="#career">이력</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#betterdev">BetterDev</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">게임 기획 · QA · AI 도구</p>
+        <h1 id="hero-title" lang="en"><span>I Find the Stuck,</span> <span>Fix the Process</span></h1>
+        <p class="hero-intro">팀이 일하기 좋은 환경을 고민합니다.</p>
+        <p style="margin-top:.65rem;color:var(--muted)">게임 기획과 QA를 맡아 구현 기준을 맞추고, 테스트 범위를 정해 바뀐 빌드를 검증했습니다. 반복해서 막히는 일에는 팀에 필요한 도구를 만들었습니다.</p>
+        <div class="hero-links">
+          <a class="button primary" href="cover-letter.html">자기소개서</a>
+        </div>
+      </div>
+      <section class="hero-feature" aria-label="BetterDev 작업 화면">
+        <div class="feature-card">
+          <div class="feature-heading"><div class="feature-title"><strong lang="en" translate="no">BetterDev</strong><span>Obsidian 플러그인</span></div>
+            <a class="feature-action" href="#betterdev">사례 보기 <span aria-hidden="true">↓</span></a></div>
+          <div class="feature-stage">
+            <button type="button" class="slide-arrow" data-slide="prev" aria-label="이전 화면" aria-controls="hero-slides" hidden></button>
+            <div class="hero-slides" id="hero-slides"><figure class="hero-slide" data-name="AI 이력"><div class="feature-image"><img width="1200" height="675" fetchpriority="high" src="assets/03-b9f4e88c18.webp" alt="작업에 남긴 지시와 AI 실행·승인 기록"></div><figcaption><strong>AI 이력</strong><span>작업에 남긴 지시와 AI 실행·승인 기록</span></figcaption></figure>
+              <figure class="hero-slide" data-name="ADR"><div class="feature-image"><img width="1200" height="675" loading="lazy" decoding="async" src="assets/04-d42a006951.webp" alt="조사 범위의 결정 근거와 검토 기록"></div><figcaption><strong>ADR</strong><span>조사 범위의 결정 근거와 검토 기록</span></figcaption></figure>
+              <figure class="hero-slide" data-name="작업 상세"><div class="feature-image"><img width="1200" height="675" loading="lazy" decoding="async" src="assets/05-c262573a59.webp" alt="작업의 원문 경로와 재작성 요청, 승인된 산출물"></div><figcaption><strong>작업 상세</strong><span>작업의 원문 경로와 재작성 요청, 승인된 산출물</span></figcaption></figure></div>
+            <button type="button" class="slide-arrow" data-slide="next" aria-label="다음 화면" aria-controls="hero-slides" hidden></button>
+          </div>
+          <span class="slide-position" aria-hidden="true" hidden>1 / 3</span>
+        </div>
+        <span class="sr-only" id="slide-announcement" aria-live="polite"></span>
+      </section>
+    </section>
+
+    <section class="experience" id="experience" aria-labelledby="experience-title">
+    <div class="wrap section-space">
+      <section class="career" id="career" aria-labelledby="career-title">
+        <div class="profile"><img width="480" height="720" loading="eager" src="assets/06-3bb6d49743.webp" alt="구용준의 프로필 사진"><div><strong>구용준</strong><span class="name-en" lang="en">KU YONG JUN</span><span><span class="nb">프로젝트 관리 ·</span> <span class="nb">QA ·</span> <span class="nb">시스템 기획</span></span></div></div>
+        <div class="timeline"><h3 id="career-title">이력</h3><dl>
+          <div><dt>2020.03 입학</dt><dd><strong>청강문화산업대학교 게임전공</strong>2027년 2월 졸업 예정</dd></div>
+          <div><dt>2024.11 – 2025.02</dt><dd><strong>경기민관학 FGT · G.Round</strong>미출시 게임 4종을 플레이했습니다.</dd></div>
+          <div><dt>2025.09.20 – 12.21</dt><dd><strong>Arkheron FGT · Hive IM</strong>설문에 참여하고 인게임 이슈를 제보했습니다.</dd></div>
+          <div><dt>2025.11.25 – 11.27</dt><dd><strong>JO:E · CK Chronicle 전시</strong>QA를 맡아 전시 빌드를 검증하고 PM·시스템 기획을 보조했습니다.</dd></div>
+          <div><dt>2025.12.23 – 2026.02.27</dt><dd><strong>펄어비스 QA 현장실습</strong>붉은사막 알파 테스트에서 요구사항과 다른 동작, 재현 조건과 회귀 점검 항목을 기록했습니다.</dd></div>
+          <div><dt>2026.11.25 – 11.27</dt><dd><strong>Limdusk · 청강문화산업대학 졸업전시 Stage 27</strong>QA를 맡고 PM을 보조하며 시연 빌드를 확인하고 리소스 검수를 추적했습니다.</dd></div>
+        </dl></div>
+      </section>
+      <header class="section-heading"><h2 id="experience-title">프로젝트에서 맡아온 일</h2></header>
+      <dl class="experience-list records">
+        <div><dt>설계와 QA</dt><dd>예외 조건을 개발자와 맞추고, 에디터에서 재현한 카메라 이슈를 티켓으로 남겼습니다.</dd></div>
+        <div><dt>제작 관리</dt><dd>시연에 필요한 리소스의 납품 파일과 검수 상태를 추적했습니다.</dd></div>
+        <div><dt>AI 도구</dt><dd>기획자가 확인한 문서를 발행하는 절차를 정했습니다. 개인 연구에서는 AI 실행과 사람의 승인 기록을 같은 작업에 연결했습니다.</dd></div>
+      </dl>
+    </div></section>
+
+    <section class="wrap projects section-space" id="projects" aria-labelledby="projects-title">
+      <header class="section-heading">
+        <h2 id="projects-title">게임 프로젝트</h2>
+      </header>
+      <nav class="project-index" aria-label="게임 프로젝트 목록">
+        <a href="#jrpg"><strong>JRPG-MainGame</strong><span>MVP QA와 레벨 재작업</span></a>
+        <a href="#mjs"><strong>MJS</strong><span>전투 기획과 재현 티켓</span></a>
+        <a href="#limdusk"><strong>Limdusk</strong><span>시연 일정과 리소스 검수</span></a>
+        <a href="#luna"><strong>Project:Luna</strong><span>스토리 분기 재현</span></a>
+      </nav>
+
+      <article class="project case" id="jrpg" aria-labelledby="jrpg-title" data-gallery="jrpg">
+        <header class="case-head"><div class="case-heading"><p class="eyebrow">MVP 검증과 레벨 설계</p>
+          <h3 id="jrpg-title">JRPG-MainGame</h3><p class="metadata"><span class="nb">실시간 턴제 JRPG ·</span> <span class="nb">KBC 11명 ·</span> <span class="nb">Unreal Engine 5.7 ·</span> <span class="nb">2026.01.20–06.02 ·</span> <span class="nb">QA 주담당·PM 보조</span></p>
+          <p class="case-intro">MVP에서 플레이 루프가 이어지는지 확인하려고 기능 명세를 검토하고, 구현 단계별 완료 기준과 QA 체크리스트를 작성했습니다. PM을 보조하며 Notion에 작업 티켓을 발행했습니다.</p></div><div class="field-note"><h4>무드샷에서 플레이어의 동선으로</h4>
+    <p>레벨별 분위기 이미지는 있었지만 경험 목표와 소품 배치를 연결한 평면도가 빠져 있었습니다. 필요한 리소스가 제작 범위와 어긋나자 팀은 평면도부터 다시 만들었습니다. 동선의 주요 지점에 맞춰 키아트를 다시 그리고, 같은 리소스를 여러 구간에 쓸 수 있도록 레벨을 재구성했습니다.</p>
+    <p class="retro"><strong>회고</strong> 팀은 프로토타입 검증 단계에서 해산했습니다. 실시간 턴제의 핵심 재미를 일찍 합의하고, 빠진 명세와 일정 위험을 먼저 드러낼 필요가 있었습니다.</p></div></header>
+        <figure class="jrpg-footage"><video width="1720" height="720" controls playsinline preload="none" aria-label="JRPG-MainGame Build 1.4 탐색 플레이" aria-describedby="jrpg-footage-caption" poster="assets/07-1add765f4c.jpg">
+          <source src="assets/08-e674fcefa4.mp4" type="video/mp4">
+        </video><figcaption id="jrpg-footage-caption">JRPG-MainGame · Build 1.4 탐색 플레이</figcaption></figure>
+        <div class="source-links"><a href="https://app.notion.com/p/a723fb583e148301a50d010ae27cdf3b">프로젝트 회고</a></div>
+      </article>
+      <article class="project case" id="mjs" aria-labelledby="mjs-title" data-gallery="mjs">
+        <header class="case-head"><div class="case-heading"><p class="eyebrow">액션 RPG 테크 데모</p>
+          <h3 id="mjs-title">MJS</h3><p class="metadata"><span class="nb">TrueSync 7명 ·</span> <span class="nb">Unreal Engine 5.8 ·</span> <span class="nb">2026년 여름 ·</span> <span class="nb">초기 LD·PM,</span> <span class="nb">이후 PD·PM·LD·QA</span></p>
+          <p class="case-intro sent"><span>전투에서 무엇을 구현할지 개발자와 합의하고, 직접 작성한 기획서를 QA와 작업 관리에 연결했습니다.</span> <span>핵심 전투 시스템은 프로토타입까지 구현했고, 필요한 아트 인력을 구인하지 못해 팀이 해산했습니다.</span></p></div></header>
+        <div class="tab-set" data-tabset="mjs">
+<nav class="case-nav" aria-label="MJS 역할별 기록"><a href="#mjs-design">기획</a>
+<a href="#mjs-qa">QA</a>
+<a href="#mjs-wiki">Wiki</a>
+<a href="#mjs-pm">PM</a>
+<a href="#mjs-skill">Skill</a></nav>
+<section class="case-panel" id="mjs-design" aria-label="MJS 역할별 기록 기획">
+<div class="case-spread"><div class="case-copy"><h4>적을 바꾸는 순간과 전투를 벗어나는 순간</h4><p>여러 적 사이에서 대상을 빠르게 바꾸고, 체력이 낮으면 즉시 락온을 풀 수 있어야 했습니다. 자동 타게팅이 이탈을 막지 않도록 개발자와 조건을 맞춘 뒤 타게팅·카메라 기획서 초안을 쓰고 기본 수치를 조정했습니다.</p><div class="source-links"><a href="https://drive.google.com/file/d/1OfV9UOjAHtJtNlvK9ZoeXCmqaAwdweZ_/view">타게팅 기획서</a>
+<a href="https://app.notion.com/p/97f3fb583e14822e97920180e4923c56#a023fb583e1482dea803812aaec0c900">예외 조건 협의 기록</a></div></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="더미 적을 향한 캐릭터와 타게팅 표식 확대">
+      <img width="1920" height="1080" loading="lazy" decoding="async" src="assets/09-12d145c96a.webp" alt="더미 적을 향한 캐릭터와 타게팅 표식">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>타게팅 프로토타입 영상 발췌 · 더미 적과 대상 표식</figcaption>
+  </figure></div></div>
+</section>
+<section class="case-panel" id="mjs-qa" aria-label="MJS 역할별 기록 QA">
+<div class="case-spread"><div class="case-copy"><h4>하드타게팅 중 카메라 회전을 3회 재현했습니다</h4><p>에디터에서 더미 마네킹에 하드타게팅을 걸고 계속 앞으로 이동하자 카메라가 대상 주변을 회전했습니다. 같은 조건으로 시도한 3회 모두 재현되어 환경과 순서, 영상을 이슈 티켓에 남겼습니다.</p><div class="source-links"><a href="https://app.notion.com/p/97f3fb583e14822e97920180e4923c56#a5b3fb583e148372a324011e90c6e304">재현 티켓 원본</a></div></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="7월 1일 카메라 이슈 티켓의 재현 스텝과 빈도 확대">
+      <img width="906" height="1297" loading="lazy" decoding="async" src="assets/10-88507200b9.webp" alt="7월 1일 카메라 이슈 티켓의 재현 스텝과 빈도">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>7월 1일 이슈 티켓 · 더미 마네킹에 하드타게팅 후 전진, 재현 빈도 3/3</figcaption>
+  </figure></div></div>
+</section>
+<section class="case-panel" id="mjs-wiki" aria-label="MJS 역할별 기록 Wiki">
+<div class="case-spread"><div class="case-copy"><h4>시스템 색인에서 구현 규칙과 테스트 계획을 찾습니다</h4><p>Obsidian에 시스템별 기획서와 QA 계획을 연결했습니다. 타게팅 전환 규칙은 시스템 기획서에, 레벨별 해금과 보상은 진행 문서에 두었습니다.</p><pre class="file-tree" aria-label="위키 대표 경로"><code>docs/ProjectMJS/architecture/
+├─ system-index.md
+├─ 03-system/targeting-system/
+│  └─ targeting-system-gdd.md
+├─ 04-level-design/level-progression.md
+└─ 07-qa-telemetry/p0-test-plan.md</code></pre><div class="source-links"><a href="https://drive.google.com/file/d/1DgNrEslWb9ddkQO-vHVBtnAehUbKwqrl/view">시스템 색인</a></div></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="MJS Obsidian 탐색기의 시스템·레벨·QA 폴더와 문서 연결 그래프 확대">
+      <img width="1921" height="1041" loading="lazy" decoding="async" src="assets/11-e1aef19020.webp" alt="MJS Obsidian 탐색기의 시스템·레벨·QA 폴더와 문서 연결 그래프">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>Obsidian 문서 구조 · 왼쪽의 기능별 폴더와 오른쪽의 문서 간 연결</figcaption>
+  </figure></div></div>
+</section>
+<section class="case-panel" id="mjs-pm" aria-label="MJS 역할별 기록 PM">
+<div class="flow-head"><h4>타게팅 문서화의 완료 기준을 작업에 연결했습니다</h4>
+<p class="sent"><span>「[문서화 작업] 타게팅 시스템 관련 문서화」의 담당자는 구용준, 목표 기간은 6월 24–27일입니다.</span> <span>추적표에 <code>UTargetingComponent</code>를 기준으로 갖출 문서를 적고, Notion에서는 작업 티켓과 문서를 서로 연결했습니다.</span></p></div>
+<div class="tracker-sheet"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="MJS P0 추적표의 타게팅 문서화 행과 담당자, 목표일, 완료 기준 확대">
+    <img width="1825" height="537" loading="lazy" decoding="async" src="assets/12-d6d5781d24.png" alt="MJS P0 추적표의 타게팅 문서화 행과 담당자, 목표일, 완료 기준"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>P0 추적표 첫 행 · 구용준, 6월 24–27일. 완료 기준은 UTargetingComponent에 맞춘 타게팅 문서 세트입니다.</figcaption></figure></div>
+<div class="mjs-pair"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="타게팅 문서화 티켓의 담당자, 목표 기간, 진행 상태와 관련 문서 확대">
+    <img width="964" height="862" loading="lazy" decoding="async" src="assets/13-d90984d154.png" alt="타게팅 문서화 티켓의 담당자 구용준, 6월 24–27일 목표 기간, Complete 상태와 관련 문서"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption class="sent"><span>작업 티켓의 ‘관련 문서’에서 「타게팅 시스템」을 엽니다.</span> <span>티켓에는 담당자와 목표 기간, 최종 상태 <span class="nb">Complete가</span> 보입니다.</span></figcaption></figure><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="DOC HUB 타게팅 시스템 문서의 작업 속성에 연결된 문서화 티켓 확대">
+    <img width="540" height="437" loading="lazy" decoding="async" src="assets/14-da2ec07dca.png" alt="DOC HUB 타게팅 시스템 문서의 작업 속성에 연결된 문서화 티켓"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>DOC HUB 문서의 ‘작업’은 같은 「[문서화 작업] 타게팅 시스템 관련 문서화」 티켓으로 돌아갑니다.</figcaption></figure></div>
+<div class="source-links"><a href="https://app.notion.com/p/97f3fb583e14822e97920180e4923c56#6793fb583e148835fa7f3811b35338623">System Index 추적표</a><a href="https://app.notion.com/p/3893fb583e1481d1abd2cfb6326aae1c">타게팅 문서화 티켓</a><a href="https://drive.google.com/file/d/1OCkIeSqgVfs5GvbqAfcvHvrHPFd8mj0C/view">6월 작업일지</a></div>
+<div class="case-spread dashboard-record"><div class="case-copy"><h4>개인 작업과 일정을 한 화면에서 확인했습니다</h4><p>할당된 작업의 진행 상태와 목표일을 보고, 옆의 달력에서 회의 일정을 확인했습니다.</p></div><div class="case-media"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="MJS 개인 작업 화면의 상태별 작업 차트, 할당 작업 목록과 회의 달력 확대">
+    <img width="2560" height="1392" loading="lazy" decoding="async" src="assets/15-6ca5464f70.png" alt="MJS 개인 작업 화면의 상태별 작업 차트, 할당 작업 목록과 회의 달력"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>개인 작업 화면 · 진행 중인 QA 일감 「P0 Exit Criteria / Smoke Test 기준 확정」의 목표일은 7월 25일로 표시됩니다.</figcaption></figure></div></div>
+</section>
+<section class="case-panel" id="mjs-skill" aria-label="MJS 역할별 기록 Skill">
+<div class="flow-head"><h4>기획서를 다듬고 발행하는 절차</h4><p><code>ck-production-doc-pipeline</code>에 문서 선택 기준과 변경 이력, Notion 발행 경로를 정했습니다.</p></div>
+    <ol class="workflow"><li><strong>초안과 대상 문서</strong>타게팅·카메라 기획서 초안과 기본값을 작성했습니다. Codex가 태그로 관련 문서를 찾아 작성 규격에 맞게 정리했습니다.</li><li><strong>직접 대조</strong>기획 의도와 규칙, 예외가 유지되는지 확인하고 핵심 수치를 골라 코드와 대조했습니다.</li><li><strong>변경 이력과 발행</strong>버전·변경 요약을 갱신하고 판단 근거를 ADR에 기록했습니다. 승인한 문서를 Codex가 커넥터로 Notion의 Documents Wiki 내 DOC HUB에 게시했습니다.</li></ol><div class="source-links"><a href="https://drive.google.com/file/d/1h8iVL4R5YzG9Ftzu9HAkHD9XH0-1RRh3/view">SKILL.md 원본</a>
+<a href="https://drive.google.com/file/d/1_3mBg7pf1V3z05rn1Ge9xTota-nG7PzW/view">DOC HUB 발행 결정</a></div>
+</section>
+</div>
+      </article>
+      <article class="project case" id="limdusk" aria-labelledby="limdusk-title" data-gallery="limdusk">
+        <header class="case-head"><div class="case-heading"><p class="eyebrow">시연 일정과 리소스 검수</p>
+          <h3 id="limdusk-title">Limdusk</h3><p class="metadata"><span class="nb">턴제 전략 RPG ·</span> <span class="nb">Unity 6 ·</span> <span class="nb">Anti-Like ·</span> <span class="nb">2026.09 합류 ·</span> <span class="nb">QA 담당·PM 보조</span></p>
+          <p class="case-intro">덱을 구성해 전투하는 게임에 2학기부터 참여했습니다. 빌드 실행, 로비 진입, 전투 진행과 종료를 직접 플레이하며 확인할 조건을 정하고, 시연에 필요한 리소스의 <span class="nb">제작·반영·검수를</span> 추적했습니다.</p></div><figure class="evidence gameplay"><div class="gameplay-frame">
+<a class="gameplay-poster" href="https://www.youtube.com/watch?v=CrTouoRvQN0" aria-label="Limdusk 게임 플레이 영상 재생">
+<img id="lim-poster-image" width="1920" height="1080" loading="lazy" decoding="async" src="assets/16-537f3a9aec.png" alt="사막 철길의 전투 격자와 카드, 전투 개시 버튼"><span class="gameplay-play" aria-hidden="true">▶</span></a></div>
+<figcaption><span>Limdusk 게임 플레이 영상</span><span class="gameplay-actions"><a href="https://www.youtube.com/watch?v=CrTouoRvQN0">YouTube에서 보기</a><button type="button" data-enlarge data-image-id="lim-poster-image" disabled>포스터 확대</button></span></figcaption></figure></header>
+        <div class="tab-set" data-tabset="lim">
+<nav class="case-nav" aria-label="Limdusk 작업 기록"><a href="#lim-pm">PM</a>
+<a href="#lim-wiki">Wiki</a>
+<a href="#lim-skill">Skill</a></nav>
+<section class="case-panel" id="lim-pm" aria-label="Limdusk 작업 기록 PM">
+<div class="case-spread"><div class="case-copy"><h4>마감일이 비어 있는 작업부터 확인했습니다</h4><p>파트 리드와 시연 일정과 작업 순서를 맞추고, 백로그에 마일스톤과 리소스를 연결했습니다. 10월 13일에는 담당자가 있는 작업 중 62건에 마감일이 없었습니다. 대시보드의 목록에서 작업별 담당자와 상태를 확인했습니다.</p><p>Stage_03 배경 초안을 공유한 뒤 확정 목록에 대응하는 납품 파일을 찾지 못해, 적용 파일과 검수 결과를 연결하는 작업을 마일스톤에 남겼습니다.</p><div class="source-links"><a href="https://app.notion.com/p/3f83fb583e148155a109d3d6a0220d83">10월 13일 운영 기록</a></div></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="10월 13일 Notion 백로그의 마감일 미등록 62건과 지연 작업 목록 확대">
+      <img width="1104" height="439" loading="lazy" decoding="async" src="assets/17-fd079d9597.webp" alt="10월 13일 Notion 백로그의 마감일 미등록 62건과 지연 작업 목록">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>2026.10.13 · 담당자가 있는 작업 중 마감일 미등록 62건. 아래 지연 작업 목록에는 마감일과 진행 상태가 표시됩니다.</figcaption>
+  </figure><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="BaseCartoon.shader 상세의 제작 상태·검수 항목과 OFF/ON 미리보기 확대">
+      <img width="574" height="715" loading="lazy" decoding="async" src="assets/18-11384c5601.webp" alt="BaseCartoon.shader 상세의 제작 상태·검수 항목과 OFF/ON 미리보기">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>BaseCartoon.shader · 제작완료 상태, 관련 작업과 OFF/ON 미리보기, 아직 체크되지 않은 ‘검수 완료’ 항목</figcaption>
+  </figure></div></div>
+</section>
+<section class="case-panel" id="lim-wiki" aria-label="Limdusk 작업 기록 Wiki">
+<div class="case-spread"><div class="case-copy"><h4>프로젝트 색인에서 원문과 구현 근거까지 따라갑니다</h4>
+<p>Dropbox의 기획서·Master 표·리소스와 Unity 코드 판본을 출처로 남겼습니다. 프로젝트 색인은 11개 기능 세트와 파트별 설계를 안내하고, <code>_index</code>의 팀 규칙과 <code>_templates</code>의 양식은 문서 이름·버전·링크를 맞추는 기준이었습니다.</p>
+<p>기능별로 VIS에는 의도, PRD에는 요구사항과 수용 기준, GDD에는 규칙·예외, TDD에는 구현 방식을 담았습니다. 시스템별 문서에서 파트 간 데이터 계약, 리소스 체크리스트, QA 계획과 증거 등록부로 이어집니다.</p>
+</div><div class="case-media"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="Obsidian 전역 그래프와 펼쳐진 _index, _templates, AntiLike/architecture 문서 트리 확대">
+    <img width="1920" height="1033" loading="lazy" decoding="async" src="assets/19-56ef9ae027.jpg" alt="Obsidian 전역 그래프와 펼쳐진 _index, _templates, AntiLike/architecture 문서 트리"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>완료보고서에 남긴 Obsidian 전역 그래프 · 왼쪽은 펼친 폴더 트리이고 오른쪽의 점은 문서, 선은 문서 사이의 참조입니다.</figcaption></figure></div></div>
+<div class="case-spread wiki-example"><div class="case-copy"><h4>전투 문서에서 확인한 범위</h4>
+<p>기획과 코드가 다른 부분은 SearchLog에 조사 기록과 열린 질문으로 남겼습니다. 결정 이유는 ADR에, 바꾼 내용과 판본은 ChangeLog에 기록했습니다.</p>
+<p>9월 8일 가드·샷건·나이프의 기획값을 Unity 코드 판본 <code>11547613</code>과 대조했습니다. 11월 8일 전투 GDD v0.15.0에는 문서 검토 상태, 부분 구현, 빌드 실행 미검증이 따로 남아 있습니다.</p>
+<p class="archive-note">그래프는 운영 당시의 화면입니다. 보관본에는 9월 문서 12개와 11월에 추가한 프로젝트 레코드 1개가 남아 있습니다.</p></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="왼쪽 BetterDev 문서 허브의 전투 파라미터 조사 기록과 오른쪽 같은 SearchLog의 코드 대조 결과 확대">
+      <img width="1920" height="1080" loading="lazy" decoding="async" src="assets/20-74263795ed.png" alt="왼쪽 BetterDev 문서 허브의 전투 파라미터 조사 기록과 오른쪽 같은 SearchLog의 코드 대조 결과">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>BetterDev 문서 허브에서 연 9월 8일 SearchLog · 가드·나이프·샷건의 기획값을 Unity 코드 판본 11547613과 정적으로 대조했습니다. 조사 기록에는 Unity 실행·빌드·테스트를 생략했다고 적혀 있습니다.</figcaption>
+  </figure></div></div>
+</section>
+<section class="case-panel" id="lim-skill" aria-label="Limdusk 작업 기록 Skill">
+<div class="case-spread"><div class="case-copy"><h4>스테이지 진입에 쓰이는 필드를 원문과 대조했습니다</h4><p>문서·프레젠테이션·스프레드시트 Skill로 Dropbox의 스테이지·타일·스킬 기획서를 읽고, 프로젝트의 GDD·TDD 양식에 맞춰 정리했습니다.</p><p>스테이지 진입에 쓰이는 필드와 참조 관계를 SearchLog에 표와 UML로 남겼습니다. 필드명·값·설명을 원문과 직접 대조하고, <code>Stage_MapList</code>가 가리키는 레벨디자인 목록의 저장 구조는 확인 질문으로 남겼습니다.</p><div class="source-links"><a href="https://app.notion.com/p/3dc3fb583e14800d94a4f8dd854b248b">SearchLog 작업일지</a></div></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="10월 29일 Obsidian Skill 색인에 기록된 사용 도구와 문서 검사 규칙 확대">
+      <img width="1920" height="1033" loading="lazy" decoding="async" src="assets/21-e28a651c52.webp" alt="10월 29일 Obsidian Skill 색인에 기록된 사용 도구와 문서 검사 규칙">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>10월 29일 Skill 색인 · 원문을 읽는 도구, 작성 양식, 버전·링크 검사 도구</figcaption>
+  </figure><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="스테이지 진입 조사 기록의 데이터 참조 관계도 확대">
+      <img width="1920" height="1033" loading="lazy" decoding="async" src="assets/22-26e4775ca3.webp" alt="스테이지 진입 조사 기록의 데이터 참조 관계도">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>스테이지 진입 SearchLog · Stage_MapList와 구조 미정인 레벨디자인 목록의 참조 관계</figcaption>
+  </figure></div></div>
+</section>
+</div>
+      </article>
+      <article class="project case" id="luna" aria-labelledby="luna-title" data-gallery="luna">
+        <header class="case-head"><div class="case-heading"><p class="eyebrow">스토리 분기 QA</p>
+          <h3 id="luna-title">Project:Luna</h3><p class="metadata"><span class="nb">사이버펑크 바텐더 게임 ·</span> <span class="nb">12인 팀 ·</span> <span class="nb">서포터</span></p>
+          <p class="case-intro">스토리 분기마다 선행 대화를 다시 거쳐야 했습니다. Story Regression Workbench v0.13.0에서는 분기를 반복 실행하고, 원하는 대사·선택지로 이동하거나 실패한 스텝을 기록에서 찾을 수 있습니다.</p></div></header>
+        <figure id="luna-live" style="margin-block-start:1.4rem">
+          <video width="2470" height="884" controls preload="none" playsinline
+            aria-labelledby="luna-live-title" aria-describedby="luna-live-caption"
+            title="Day 1 분기 A/B 실제 실행 · Unity Game과 Story Regression Workbench"
+            style="display:block;width:100%;height:auto;aspect-ratio:2470/884;object-fit:contain;border-radius:6px;background:var(--night)"
+            poster="assets/23-895680ea69.jpg">
+            <source src="assets/24-e7b368d28e.mp4" type="video/mp4">
+            Day 1 분기 A/B의 실제 실행 순서와 결과는 아래 설명에서 확인할 수 있습니다.
+          </video>
+          <figcaption><strong id="luna-live-title">Day 1 분기 A/B 실제 실행</strong> · 2026.12.01 · <span class="nb">Story Regression Workbench v0.13.0</span>
+            <span id="luna-live-caption" class="caption-steps"><span>0:02 오른쪽 Workbench에서 ‘테스트 실행’을 누르면 Unity가 Play 모드로 들어갑니다.</span> <span>1:35 왼쪽 Game 창에 선택지가 뜨고 선택에 따른 대사가 이어집니다.</span> <span>3:16 같은 작업의 결과에서 A·B 두 회차 모두 통과한 것을 확인합니다.</span></span>
+          </figcaption>
+        </figure>
+        <div class="trailer"><a href="https://www.youtube.com/watch?v=HUIE3sKFfqw">[Project LUNA] Demo Trailer</a></div>
+        <p class="clip-origin"><strong>실제 실행 기록으로 재구성</strong> · 0.12.7 배포 가이드의 11월 12일 화면과 11월 13일·16일의 별도 실행 기록을 사용했습니다.</p><div class="luna-slots"><section class="luna-slot" id="luna-run" data-luna-slot="run"><h4>실행</h4>
+      <!-- LUNA_MEDIA_RUN_START -->
+      <figure class="clip">
+      <video controls playsinline preload="metadata" width="1600" height="900" aria-label="실행 · 실제 실행 기록으로 재구성" aria-describedby="clip-caption-run" poster="assets/25-ae9fa723a6.webp">
+        <source src="assets/26-ab5f7221ce.mp4" type="video/mp4">
+        <track kind="captions" label="한국어" srclang="ko" src="assets/27-2629bff9c5.vtt">
+        아래의 정지 화면과 장면별 설명에서 실행 기록을 확인할 수 있습니다.
+      </video>
+      <figcaption id="clip-caption-run">Day 1의 A·B 경로를 실행합니다. 선택지와 다음 대사를 캡처한 11월 13일 작업은 두 회차 모두 통과했습니다.</figcaption></figure>
+      <!-- LUNA_MEDIA_RUN_END --></section><section class="luna-slot" id="luna-navigation" data-luna-slot="navigation"><h4>장면 이동</h4>
+      <!-- LUNA_MEDIA_NAVIGATION_START -->
+      <figure class="clip">
+      <video controls playsinline preload="metadata" width="1600" height="900" aria-label="장면 이동 · 실제 실행 기록으로 재구성" aria-describedby="clip-caption-navigation" poster="assets/28-18c67ff6b5.webp">
+        <source src="assets/29-d33ccb307d.mp4" type="video/mp4">
+        <track kind="captions" label="한국어" srclang="ko" src="assets/30-e6315c8d8e.vtt">
+        아래의 정지 화면과 장면별 설명에서 실행 기록을 확인할 수 있습니다.
+      </video>
+      <figcaption id="clip-caption-navigation">Day 1 바의 첫 선택지로 이동한 시작·완료 로그와, 거리 대사로 이동한 별도 미리보기 화면을 확인합니다.</figcaption></figure>
+      <!-- LUNA_MEDIA_NAVIGATION_END --></section><section class="luna-slot" id="luna-error" data-luna-slot="error"><h4>오류 기록</h4>
+      <!-- LUNA_MEDIA_ERROR_START -->
+      <figure class="clip">
+      <video controls playsinline preload="metadata" width="1600" height="900" aria-label="오류 기록 · 실제 실행 기록으로 재구성" aria-describedby="clip-caption-error" poster="assets/31-fb03b83440.webp">
+        <source src="assets/32-e950dcba02.mp4" type="video/mp4">
+        <track kind="captions" label="한국어" srclang="ko" src="assets/33-f1a30d515d.vtt">
+        아래의 정지 화면과 장면별 설명에서 실행 기록을 확인할 수 있습니다.
+      </video>
+      <figcaption id="clip-caption-error">11월 12일의 Powder 프리팹 누락과 11월 16일의 서빙 시간 초과를 구분해, 마지막 관측 위치와 원본 JSON을 확인합니다.</figcaption></figure>
+      <!-- LUNA_MEDIA_ERROR_END --></section></div><details class="clip-detail" id="luna-scenes"><summary>정지 화면과 장면별 설명</summary><div class="scene-grid"><section><h5>실행</h5><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="Day 1 첫 분기에서 선택지 A와 B를 각각 실행한 결과 확대">
+      <img width="1918" height="974" loading="lazy" decoding="async" src="assets/34-49fb528a98.webp" alt="Day 1 첫 분기에서 선택지 A와 B를 각각 실행한 결과">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>11월 12일 가이드 화면 · Day 1 첫 분기 · 두 회차의 결과가 통과 2회, 실패 0회로 표시됩니다.</figcaption>
+  </figure><ol class="clip-transcript"><li><strong>프로필에서 테스트 실행</strong> Day 1 첫 분기를 고르면 A·B 경로의 기대값과 실행 버튼이 보입니다.</li>
+<li><strong>실행 중인 위치 확인</strong> 작업 500a8b8c의 실행 화면에 경과 시간 47초와 현재 스텝이 표시됩니다.</li>
+<li><strong>게임에 표시된 첫 선택지</strong> 다음 날 보존된 Day 1 실행에서 UI 검사가 두 선택지를 캡처했습니다.</li>
+<li><strong>A 경로로 이어진 대사</strong> 첫 번째 답을 고른 뒤 루나가 “그 칵테일이 올드 패션드였나요?”라고 묻습니다.</li>
+<li><strong>A·B 경로의 최종 결과</strong> 같은 작업에서 A와 B를 한 번씩 실행했고 두 회차 모두 통과했습니다.</li></ol></section><section><h5>장면 이동</h5><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="대사·선택지 Point를 검색하고 선택하는 장면 이동 탭 확대">
+      <img width="1918" height="974" loading="lazy" decoding="async" src="assets/35-627cf21e21.webp" alt="대사·선택지 Point를 검색하고 선택하는 장면 이동 탭">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>11월 12일 가이드 화면 · 장면 이동 탭 · Day 1 바에서 선택한 83번 선택지와 ‘이 Point로 게임 이동’ 버튼이 보입니다.</figcaption>
+  </figure><ol class="clip-transcript"><li><strong>첫 선택지를 Point로 지정</strong> Day 1 바의 첫 선택지를 고르면 ‘이 Point로 게임 이동’ 버튼이 나타납니다.</li>
+<li><strong>이동 시작과 도착 확인</strong> Workbench 로그에 같은 선택지의 이동 시작과 완료가 22초 간격으로 남았습니다.</li>
+<li><strong>거리 대사에 도착한 게임 화면</strong> 별도 이동 기록에서는 거리의 첫 대사 “뭐야.”가 게임 화면에 표시됐습니다.</li></ol></section><section><h5>오류 기록</h5><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="Day 3 첫 분기 준비 실패의 마지막 위치와 누락된 조주 프리팹 확대">
+      <img width="1918" height="974" loading="lazy" decoding="async" src="assets/36-92cdc424a2.webp" alt="Day 3 첫 분기 준비 실패의 마지막 위치와 누락된 조주 프리팹">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>11월 12일 가이드 화면 · Day 3 첫 분기 준비 실패 · 마지막 스텝과 조주 3단계의 Powder 프리팹 누락이 함께 기록됐습니다.</figcaption>
+  </figure><ol class="clip-transcript"><li><strong>11월 12일의 조주 준비 실패</strong> Day 3 첫 분기에 앞서 조주 3단계에서 멈췄습니다. Powder 기믹 프리팹이 빠져 있었습니다.</li>
+<li><strong>회차에 연결된 증거</strong> 같은 회차에 결과 JSON과 이벤트·입력을 담은 capture.json 링크가 남았습니다.</li>
+<li><strong>11월 16일의 서빙 시간 초과</strong> 별도 실행에서는 서빙 입력을 기다리다 PROFILE_TIMEOUT이 기록됐습니다.</li>
+<li><strong>마지막으로 관측한 스텝</strong> 마지막 기록은 bar_29 실행 직전입니다. 목표 분기의 시작점에는 도달하지 못했습니다.</li></ol></section></div></details>
+      </article>
+    </section>
+
+    <section class="betterdev section-space" id="betterdev" data-gallery="betterdev" aria-labelledby="betterdev-title">
+      <div class="wrap">
+        <div class="research-intro">
+          <header class="section-heading">
+            <p class="eyebrow">Obsidian 플러그인 · 개인 연구</p>
+            <h2 id="betterdev-title">BetterDev</h2>
+            <p class="research-heading">흩어진 일을 작업 하나에서 이어보게 했습니다</p>
+            <p>학생 프로젝트에서 자료, 대화, 작업 상태는 각기 다른 도구에 남았습니다. 일을 이어가려면 여러 도구를 오가며 기록을 대조해야 했습니다.</p>
+            <p>BetterDev는 원문, 작업 대화, 진행 이력을 연결합니다. 개인 Vault인 Second_Brain에서 실제 작업을 기록하며 사용했습니다. 팀 프로젝트에서 인계가 쉬워지는지는 검증 과제로 남았습니다.</p>
+          </header>
+          <figure class="evidence research-diagram">
+            <img width="1920" height="1080" loading="lazy" decoding="async" src="assets/37-f6d0eee1c5.webp" alt="Dropbox·Google Drive, Discord, Notion·스프레드시트로 흩어진 자료, 대화, 작업 상태를 한 작업에 연결하는 구상">
+          </figure>
+        </div>
+
+        <div id="record-library" data-tabset="record">
+          <div class="research-nav" role="group" aria-label="BetterDev 기록 사례">
+            <a href="#history">AI 이력</a>
+            <a href="#changes">변경 기록</a>
+            <a href="#adr">ADR</a>
+            <a href="#seco-842">작업 상세</a>
+            <a href="#ai-use">AI 사용</a>
+            <a href="#architecture">아키텍처</a>
+          </div>
+          <section id="history" aria-label="AI 이력">
+          <section class="research-panel" id="history-runs" aria-labelledby="history-title">
+            <div>
+              <h3 id="history-title">AI에 한 요청을 작업에 남겼습니다</h3>
+              <p>다음 담당자는 앞선 요청과 참고 자료, 사람의 확인 범위를 다시 물어야 했습니다. BetterDev에서는 요청, 실행 과정, 검토 의견을 작업별로 확인할 수 있습니다.</p>
+              <p class="screen-note">가운데의 실행 기록에서 AI가 읽은 자료와 적용한 검증 기준을 확인할 수 있습니다.</p>
+            </div>
+            <figure class="evidence">
+              <button type="button" class="image-button" data-enlarge disabled aria-label="Second_Brain AI 이력 확대">
+                <img width="2560" height="1440" loading="lazy" decoding="async" src="assets/38-15cc714277.webp" alt="Second_Brain 작업의 AI 지시 및 실행 과정과 오른쪽의 결정 기록">
+                <span class="zoom-label" aria-hidden="true">확대</span>
+              </button>
+              <figcaption>Second_Brain 실제 작업 · AI 이력</figcaption>
+            </figure>
+          </section>
+          <section class="usage-panel" id="usage" data-gallery="betterdev" aria-labelledby="usage-title">
+    <header class="section-heading"><h3 id="usage-title">시간과 비용</h3>
+    <p class="sent"><span>AI를 도입한 뒤에도 어느 작업에 사람의 검토와 재작업이 남는지 확인하려고, 시간 기록과 AI 실행 이력을 같은 작업에 연결했습니다.</span> <span>작업자까지 기록해야 누가 AI에 일을 요청했고 누가 결과를 검토하는 데 시간을 썼는지 살펴볼 수 있습니다.</span></p>
+    <p>시간 비교와 작업자별 표는 11월 9–27일 Second_Brain의 작업 제목에 배정·시간·AI 사용량 예시를 적용한 시연입니다.</p></header><div class="tab-set" data-tabset="usage">
+<nav class="case-nav" aria-label="시간과 비용 보기"><a href="#usage-overall">전체</a>
+<a href="#usage-members">작업자별</a></nav>
+<section class="case-panel" id="usage-overall" aria-label="시간과 비용 보기 전체">
+<h3 class="view-title">전체 기록</h3>      <div class="usage-grid">
+        <div class="comparison">
+          <p class="eyebrow">시연 데이터 · 작업 18건</p>
+          <h3>작업당 투입 시간 중앙값</h3>
+          <div class="chart-row">
+            <div><span>수동 · 작업 6건</span><strong>4시간</strong></div>
+            <span class="bar-track" aria-hidden="true"><span class="bar manual"></span></span>
+          </div>
+          <div class="chart-row">
+            <div><span>AI 보조 · 작업 12건</span><strong>2시간 50분</strong></div>
+            <span class="bar-track" aria-hidden="true"><span class="bar assisted"></span></span>
+          </div>
+          <p class="sent"><span>초안·검토·재작업에 투입한 시간을 합산했습니다.</span> <span>수동 6건에는 총 24시간, AI 보조 12건에는 총 34시간을 기록했습니다.</span></p>
+        </div>
+        <figure class="evidence">
+          <button type="button" class="image-button" data-enlarge disabled aria-label="Second_Brain 실제 작업자별 보고서 확대">
+            <img width="2282" height="767" loading="lazy" decoding="async" src="assets/39-2f66b083a5.png" alt="Second_Brain 작업자별 화면의 일별 실행 수. 11월 16일부터 23일까지 차례로 12, 4, 0, 0, 0, 0, 5, 38회입니다.">
+            <span class="zoom-label" aria-hidden="true">확대</span>
+          </button>
+          <figcaption class="sent"><span>Second_Brain 실제 작업자별 보고서 · 11월 16–23일 전체 작업자의 실행은 총 59회였고, 11월 23일에 38회로 가장 많았습니다.</span> <span><span class="nb">작업 18건·58시간은</span> 이 페이지의 시연 데이터입니다.</span></figcaption>
+        </figure>
+      </div>
+<p class="usage-note sent"><span>배정 작업 <strong>18건</strong> · 사람 기록 <strong>58시간</strong> · AI 실행 <strong>20회</strong> · API 추정액 <strong>$8.1524</strong> (7/20회).</span> <span>토큰이 기록된 17회는 입력 700,000개, 출력 220,000개입니다.</span></p>
+</section>
+<section class="case-panel" id="usage-members" aria-label="시간과 비용 보기 작업자별">
+<h3 class="view-title">작업자별 기록</h3><p class="scope-note sent"><span>작업을 배정받은 사람, 시간을 기록한 사람, AI 실행을 요청한 사람을 구분했습니다.</span> <span>한 사람이 AI로 초안을 만들고 다른 사람이 검토했다면, AI 실행은 요청자에게, 검토 시간은 검토한 사람에게 집계됩니다.</span></p>
+<p class="scope-note sent"><span>프로젝트·작업·작업자로 범위를 좁혀 히트맵과 일별 추이를 보면 실행이 집중된 날과 작업을 찾을 수 있습니다.</span> <span>그 작업의 실행 이력과 사람이 쓴 검토·재작업 시간을 대조하면 AI 보조를 계속 쓸 단계와 입력이나 검토 기준을 손볼 단계를 고를 수 있습니다.</span></p><div class="tables"><table><caption>시연 데이터 · 작업 배정과 사람 시간</caption><thead><tr><th scope="col">작업자</th><th scope="col">담당 작업</th><th scope="col">기록 시간</th><th scope="col">그중 다른 작업 검토</th></tr></thead><tbody><tr><th scope="row">윤하</th><td>6건</td><td>20시간</td><td>4시간 25분</td></tr>
+<tr><th scope="row">서진</th><td>6건</td><td>19시간 45분</td><td>4시간 15분</td></tr>
+<tr><th scope="row">민호</th><td>6건</td><td>18시간 15분</td><td>4시간 15분</td></tr>
+<tr><th scope="row">합계</th><td>18건</td><td>58시간</td><td>12시간 55분</td></tr></tbody></table><table><caption>시연 데이터 · AI 실행과 API 비용</caption><thead><tr><th scope="col">실행자</th><th scope="col">AI 실행</th><th scope="col">추정 가능 / 전체</th><th scope="col">API 추정액 (USD)</th></tr></thead><tbody><tr><th scope="row">윤하</th><td>8회</td><td>3/8</td><td>$2.1164</td></tr>
+<tr><th scope="row">서진</th><td>5회</td><td>2/5</td><td>$3.3760</td></tr>
+<tr><th scope="row">민호</th><td>7회</td><td>2/7</td><td>$2.6600</td></tr>
+<tr><th scope="row">합계</th><td>20회</td><td>7/20</td><td>$8.1524</td></tr></tbody></table></div><p class="usage-note">API 추정액은 시연 단가를 적용한 7회의 합계입니다. 실제 청구액과 구독료는 집계 범위에서 제외했습니다.</p>
+</section>
+</div>
+    </section>
+          </section>
+          <section class="research-panel" id="changes" aria-labelledby="changes-title">
+            <div>
+              <h3 id="changes-title">작업 완료와 결과물 승인을 따로 남겼습니다</h3>
+              <p>구현 현황과 검토 범위, 문서 반영 여부를 매번 확인했습니다. BetterDev에서는 작업 완료와 결과물 승인 시점을 변경 기록에서 따로 확인할 수 있습니다.</p>
+              <p class="screen-note">기획서 규칙과 데이터 표가 어긋나면 변경 내용을 한 프롬프트로 전달해 두 곳의 관련 규칙과 값을 함께 수정하도록 했습니다.</p>
+            </div>
+            <figure class="evidence">
+              <button type="button" class="image-button" data-enlarge disabled aria-label="Second_Brain 변경 기록 확대">
+                <img width="2560" height="1440" loading="lazy" decoding="async" src="assets/40-0d16be3398.webp" alt="작업 상태가 완료로 바뀐 시점과 결과물이 승인된 시점이 따로 표시된 Second_Brain 변경 기록">
+                <span class="zoom-label" aria-hidden="true">확대</span>
+              </button>
+              <figcaption>Second_Brain 실제 작업 · 변경 기록</figcaption>
+            </figure>
+          </section>
+          <section class="research-panel" id="adr" aria-labelledby="adr-title">
+            <div>
+              <h3 id="adr-title">누가 정했고 누가 확인했는지 남겼습니다</h3>
+              <p>초안에 판단 이유가 빠지면 사람이 다시 확인해야 했습니다. AI가 세운 가정과 사람이 답해야 할 질문을 기록하고, ADR에서 결정 근거와 확인 상태를 읽을 수 있게 했습니다.</p>
+              <p class="screen-note">팀에서 쓰려면 확인 권한과 이견을 처리하는 방식을 합의해야 합니다.</p>
+            </div>
+            <figure class="evidence">
+              <button type="button" class="image-button" data-enlarge disabled aria-label="Second_Brain ADR 결정 기록 확대">
+                <img width="2560" height="1440" loading="lazy" decoding="async" src="assets/41-c1b0478042.webp" alt="BetterDev ADR에서 결정 이유, 결정 주체, 사람이 확인한 시간이 표시된 화면">
+                <span class="zoom-label" aria-hidden="true">확대</span>
+              </button>
+              <figcaption>Second_Brain 실제 결정 · ADR</figcaption>
+            </figure>
+          </section>
+          <section class="research-panel" id="seco-842" aria-labelledby="seco-title">
+            <div>
+              <h3 id="seco-title">작업 상세에서 요청과 실행 결과를 함께 봅니다</h3>
+              <p>SECO-842에서는 어떤 원문을 재작성하도록 요청했는지, 에이전트가 무엇을 반영했는지, 결과물이 승인됐는지 한 화면에서 확인할 수 있습니다.</p>
+            </div>
+            <figure class="evidence">
+              <button type="button" class="image-button" data-enlarge disabled aria-label="SECO-842 작업 상세 확대">
+                <img width="2560" height="1440" loading="lazy" decoding="async" src="assets/42-afeca22111.webp" alt="SECO-842 작업 설명, Gemini-Rewriter 실행 결과 요약, 승인된 결과물">
+                <span class="zoom-label" aria-hidden="true">확대</span>
+              </button>
+              <figcaption>Second_Brain 실제 작업 · SECO-842</figcaption>
+            </figure>
+          </section>
+          <section class="bd-doc" id="ai-use" aria-labelledby="ai-use-title">
+            <header class="bd-doc-head">
+              <h3 id="ai-use-title">Skill, Agent, Harness를 노트와 설정으로 정의해 씁니다</h3>
+              <p class="sent"><span>AI에 무엇을 시키고 어디서 멈추게 할지를 볼트의 Markdown 노트와 플러그인 설정에 적어 두었습니다.</span> <span>사람이 직접 읽고 고칠 수 있고, 고친 내용은 다음 실행부터 적용됩니다.</span></p>
+            </header>
+
+            <div class="bd-block">
+              <div class="bd-copy">
+                <h4>Skill · 한 가지 일의 규칙을 노트 하나에 적습니다</h4>
+                <dl class="bd-facts">
+                  <div><dt>구성</dt><dd><code>BetterDev/Skills/</code>에 노트 39개가 있습니다. 속성의 <code>agents</code>는 이 스킬을 쓰는 에이전트, <code>triggers</code>는 스킬을 불러오는 낱말입니다. 본문은 검증할 수 있는 명령문 몇 줄입니다.</dd></div>
+                  <div><dt>사용</dt><dd>실행할 때 담당 에이전트와 지시의 낱말이 맞는 스킬만 지시문에 붙습니다. 모든 규칙을 매번 넣지 않습니다.</dd></div>
+                  <div><dt>작성 기준</dt><dd>스킬 하나는 한 가지 일만 다루고, 20줄을 넘으면 나눕니다. 고친 스킬은 사람이 승인한 뒤에만 배포합니다.</dd></div>
+                </dl>
+              </div>
+              <figure class="evidence">
+                <button type="button" class="image-button" data-enlarge disabled aria-label="Obsidian에서 연 eval-keeping 스킬 노트 확대">
+                  <img width="1100" height="532" loading="lazy" decoding="async" src="assets/43-1c5cb90c4d.png" alt="Obsidian에서 연 eval-keeping 스킬 노트. 속성에 triggers, agents, enabled, order가 있고 본문에 규칙 네 줄이 있다">
+                  <span class="zoom-label" aria-hidden="true">확대</span>
+                </button>
+                <figcaption>Obsidian 원문 · <code>BetterDev/Skills/eval-keeping.md</code></figcaption>
+              </figure>
+            </div>
+
+            <div class="bd-block bd-block-text">
+              <div class="bd-copy">
+                <h4>Agent · 역할과 모델을 정하고, 직원 단위로 묶습니다</h4>
+                <dl class="bd-facts">
+                  <div><dt>구성</dt><dd class="sent"><span>에이전트 36개를 플러그인 설정에 등록했습니다.</span> <span>에이전트마다 역할, 모델, 실행 경로(로컬 LM Studio 또는 자동 선택), 클라우드 이관 여부, 자율 수준, 예산을 둡니다.</span></dd></div>
+                  <div><dt>묶음</dt><dd class="sent"><span><code>BetterDev/Staff/</code>의 직원 노트 13개가 에이전트 묶음에 판단 기준, 스킬, 하네스 방식, 실행 프로필을 붙입니다.</span> <span><code>routes</code>에는 어떤 낱말의 일을 누가 맡는지 적습니다.</span></dd></div>
+                  <div><dt>사용</dt><dd class="sent"><span>작업을 직원에게 맡기면 담당 에이전트 한 명이 정해집니다.</span> <span>에이전트는 읽기 전용으로 일하고 결과를 검토 대기로 올립니다.</span> <span>반영은 사람이 승인합니다.</span></dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="bd-block bd-block-text">
+              <div class="bd-copy">
+                <h4>Harness · 실행 전후의 확인과 멈추는 지점을 정합니다</h4>
+                <dl class="bd-facts">
+                  <div><dt>구성</dt><dd class="sent"><span>실행 프로필은 절약, 표준, 엄격 세 가지입니다.</span> <span>엄격은 계획을 사람이 승인한 뒤 실행합니다.</span> <span>파이프라인은 <code>BetterDev/Pipelines/</code>의 노트로 정의하고, 단계마다 누가 하는지와 사람 확정이 필요한지를 적습니다.</span></dd></div>
+                  <div><dt>검증</dt><dd class="sent"><span>자리표시자, 없는 ID, 노트 링크, 허용 경로, 비밀값 검사는 절약 프로필에서도 수행합니다.</span> <span>범위 확인과 컴파일 판정은 AI가 쓰지 않고, 도구가 git과 컴파일 명령의 종료 코드로 씁니다.</span></dd></div>
+                  <div><dt>사용</dt><dd class="sent"><span>코드 변경은 격리된 브랜치와 폴더에서만 합니다.</span> <span>AI는 기준 브랜치에 합치지 않고, 사람이 검토 노트를 확정한 뒤 직접 합칩니다.</span></dd></div>
+                </dl>
+              </div>
+            </div>
+          </section>
+
+          <section class="bd-doc" id="architecture" aria-labelledby="architecture-title">
+            <header class="bd-doc-head">
+              <h3 id="architecture-title">기존 플러그인은 그대로 두고, 기록을 맡는 코어를 따로 두었습니다</h3>
+              <p class="sent"><span>BetterDev는 플러그인 두 개와 볼트의 노트로 이루어져 있습니다.</span> <span>화면과 에이전트 실행은 기존 플러그인이 맡고, 무엇이 어디에 만들어졌고 누가 정했는지는 코어가 장부에 기록합니다.</span></p>
+            </header>
+
+            <div class="bd-block">
+              <div class="bd-copy">
+                <h4>코어가 지키는 세 가지</h4>
+                <ul class="bd-list">
+                  <li>산출물을 담지 않습니다. 어디에 있는지와 그때의 내용 해시만 기록합니다.</li>
+                  <li>사람의 수정을 막지 않습니다. 기록하고, 영향을 받는 뒤 단계를 표시합니다.</li>
+                  <li>AI가 확인 없이 정한 것과 답을 기다리는 질문을 따로 모아 보여줍니다.</li>
+                </ul>
+                <p class="screen-note">기존 플러그인은 원본 소스 없이 번들을 직접 고치고 있어, 구조를 바꿀수록 덧붙인 코드가 커졌습니다. 그래서 새 기능은 빌드 단계가 없는 별도 플러그인에 두기로 결정했습니다.</p>
+              </div>
+              <figure class="evidence">
+                <button type="button" class="image-button" data-enlarge disabled aria-label="Obsidian에서 연 코어 장부와 결정의 형식 계약 노트 확대">
+                  <img width="1700" height="965" loading="lazy" decoding="async" src="assets/44-0f7d87d632.png" alt="Obsidian에서 연 설계 결정 노트. 맥락과 문제, 검토한 대안 세 가지의 장점과 비용, 채택 여부가 표로 적혀 있다">
+                  <span class="zoom-label" aria-hidden="true">확대</span>
+                </button>
+                <figcaption>Obsidian 원문 · <code>BetterDev/Design/2026-11-17_코어_장부_결정_형식_계약.md</code></figcaption>
+              </figure>
+            </div>
+
+            <div class="arch-grid">
+              <section class="arch" aria-labelledby="arch-plugin">
+                <h4 id="arch-plugin">플러그인 저장소 <code>BD/betterdev/</code></h4>
+                <dl class="arch-tree">
+                  <div><dt><code>main.js</code></dt><dd>플러그인 본체. 번들 결과물을 직접 편집합니다.</dd></div>
+                  <div><dt><code>deploy.ps1</code></dt><dd>사전 검사, 외부 백업, 실패 시 복원을 거치는 배포</dd></div>
+                  <div><dt><code>dev/agents-plus.js</code></dt><dd>에이전트 실행, LM Studio 연결, 볼트 검색, 파이프라인</dd></div>
+                  <div><dt><code>dev/workspace.js</code></dt><dd>승인형 시작 설정, 연결 프로필, 기기별 승인</dd></div>
+                  <div><dt><code>dev/naming.js</code></dt><dd>공통 명칭과 구형 노트 속성의 호환 처리</dd></div>
+                  <div><dt><code>dev/rebuild.js</code></dt><dd>모듈 원본을 번들에 다시 넣고 일치 여부를 검사</dd></div>
+                  <div><dt><code>dev/harness*.js</code></dt><dd>회귀 검증. 에이전트 기본 16종, LM Studio와 파이프라인 10종, 직원과 하네스 18종</dd></div>
+                </dl>
+              </section>
+              <section class="arch" aria-labelledby="arch-core">
+                <h4 id="arch-core">코어 <code>.obsidian/plugins/betterdev-core/</code></h4>
+                <dl class="arch-tree">
+                  <div><dt><code>core/ledger.js</code></dt><dd>사건 형식 검사, 사건에서 상태와 보기를 계산</dd></div>
+                  <div><dt><code>core/pipeline.js</code></dt><dd>파이프라인 정의를 읽고 다음에 할 일을 계산</dd></div>
+                  <div><dt><code>core/decisions.js</code></dt><dd>결정과 실행 리포트를 시간순으로 정리</dd></div>
+                  <div><dt><code>core/handoff.js</code></dt><dd>상태를 사람이 읽는 인계 노트로 변환</dd></div>
+                  <div><dt><code>core/bridge.js</code></dt><dd>기존 플러그인과 연결하고 실행 전 확인을 판단</dd></div>
+                  <div><dt><code>core/view.js</code></dt><dd>원본에서 사람용 화면을 만들고 차이를 비교</dd></div>
+                  <div><dt><code>tools/ledger.ps1</code></dt><dd>에이전트가 장부에 기록할 때 쓰는 명령</dd></div>
+                  <div><dt><code>tools/workspace.ps1</code></dt><dd>격리 브랜치를 열고 범위·컴파일 판정 노트를 작성</dd></div>
+                  <div><dt><code>tests/</code></dt><dd>브라우저에서 도는 시험과, 일부러 결함을 넣은 대조군</dd></div>
+                </dl>
+              </section>
+              <section class="arch" aria-labelledby="arch-vault">
+                <h4 id="arch-vault">볼트 <code>Second_Brain/BetterDev/</code></h4>
+                <dl class="arch-tree">
+                  <div><dt><code>Skills/</code></dt><dd>스킬 정의 노트 39개</dd></div>
+                  <div><dt><code>Staff/</code></dt><dd>직원 정의 13개, 학습 기억, 직원 설계안</dd></div>
+                  <div><dt><code>Pipelines/</code></dt><dd>파이프라인 정의. 코드 변경, 게임 개발 문서 세트</dd></div>
+                  <div><dt><code>Rules/_정책.md</code></dt><dd>문서 상태별로 AI가 읽는 비중과 자동 참고 여부</dd></div>
+                  <div><dt><code>Workspaces/</code></dt><dd>격리 작업 공간의 프로필</dd></div>
+                  <div><dt><code>Ledger/events/</code></dt><dd>장부. 덧붙이기만 하는 사건 기록</dd></div>
+                  <div><dt><code>AgentRuns/</code></dt><dd>에이전트 실행 리포트와 일지</dd></div>
+                  <div><dt><code>CodeRuns/</code></dt><dd>코드 변경 실행의 과제와 검토 노트</dd></div>
+                  <div><dt><code>Design/</code> · <code>Plans/</code></dt><dd>설계 결정과 구현 계획</dd></div>
+                  <div><dt><code>Handoff/</code></dt><dd>다음 사람이 읽는 인계 노트</dd></div>
+                </dl>
+              </section>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+</main>
+
+  <footer id="contact" class="site-footer" aria-label="연락">
+    <div class="wrap footer">
+      <div class="footer-contact">
+        <span>구용준</span>
+        <a href="mailto:dhapo2267@gmail.com">dhapo2267@gmail.com</a>
+      </div>
+      <a class="text-link" href="#top">맨 위로</a>
+    </div>
+  </footer>
+
+  <dialog id="image-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <h2 id="viewer-title" aria-live="polite">화면 확대</h2>
+      <div class="viewer-actions">
+        <button type="button" id="viewer-prev" aria-label="이전 이미지">이전</button>
+        <button type="button" id="viewer-next" aria-label="다음 이미지">다음</button>
+        <button type="button" id="viewer-size" aria-pressed="false">원본 크기</button>
+        <button type="button" id="viewer-close">닫기</button>
+      </div>
+    </div>
+    <div class="viewer-image" role="region" aria-label="확대 이미지" tabindex="0"><img width="1" height="1" alt=""></div>
+  </dialog>
+<script>
+const groups = Array.from(document.querySelectorAll('[data-tabset]'), section => {
+  const key = section.dataset.tabset;
+  const nav = section.querySelector(':scope > nav, :scope > .research-nav');
+  const tabs = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+  const group = { key, nav, tabs, panels, index: 0 };
+  nav.setAttribute('role', 'tablist');
+  tabs.forEach((tab, i) => {
+    const panel = panels[i];
+    tab.id = key + '-tab-' + panel.id;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.tabIndex = 0;
+    tab.addEventListener('click', event => {
+      if (event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      chooseTab(panel);
+    });
+  });
+  nav.addEventListener('keydown', event => {
+    const index = tabs.indexOf(event.target);
+    if (index === -1 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === ' ') {
+      event.preventDefault();
+      tabs[index].click();
+      return;
+    }
+    const step = { ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 };
+    if (!Object.hasOwn(step, event.key)) return;
+    event.preventDefault();
+    tabs.forEach((tab, i) => { tab.tabIndex = i === step[event.key] ? 0 : -1; });
+    tabs[step[event.key]].focus();
+  });
+  nav.addEventListener('focusout', event => {
+    if (!nav.contains(event.relatedTarget)) {
+      tabs.forEach((tab, i) => { tab.tabIndex = i === group.index ? 0 : -1; });
+    }
+  });
+  return group;
+});
+
+function applyPanels(target, oldState) {
+  const active = document.activeElement;
+  let fallback;
+  for (const group of groups) {
+    const found = group.panels.findIndex(panel => panel.contains(target));
+    const remembered = oldState?.[group.key];
+    const previous = group.panels.findIndex(panel => panel.id === remembered);
+    group.index = found >= 0 ? found : Math.max(0, previous);
+    group.tabs.forEach((tab, i) => {
+      const selected = group.index === i;
+      const panel = group.panels[i];
+      if (!selected && panel.contains(active)) fallback ??= group.tabs[group.index];
+      tab.tabIndex = selected ? 0 : -1;
+      tab.setAttribute('aria-selected', String(selected));
+      panel.hidden = !selected;
+    });
+  }
+  if (fallback && !fallback.closest('[hidden]')) fallback.focus({ preventScroll: true });
+}
+
+function selection() {
+  return Object.fromEntries(groups.map(group => [group.key, group.panels[group.index].id]));
+}
+
+function chooseTab(panel) {
+  const before = selection();
+  const hash = '#' + panel.id;
+  if (location.hash !== hash) {
+    history.replaceState({ ...history.state, portfolioTabs: before }, '');
+    applyPanels(panel, before);
+    history.pushState({ ...history.state, portfolioTabs: selection() }, '', hash);
+  } else {
+    applyPanels(panel, before);
+  }
+}
+
+function restoreTabs() {
+  let id = location.hash.slice(1);
+  try { id = decodeURIComponent(id); } catch { /* Malformed fragment has no local target. */ }
+  const target = document.getElementById(id);
+  const effective = target?.getAttribute('role') === 'tab' ? document.getElementById(target.getAttribute('aria-controls')) : target;
+  const wasHidden = target?.closest('[hidden]');
+  const focusedTab = document.activeElement?.closest('[role="tab"]');
+  applyPanels(effective, history.state?.portfolioTabs);
+  const destination = effective?.closest('[role="tabpanel"]');
+  if (focusedTab?.getAttribute('aria-selected') === 'false' && destination) {
+    document.getElementById(destination.getAttribute('aria-labelledby'))?.focus({ preventScroll: true });
+  }
+  if (wasHidden && target && !target.closest('[hidden]')) target.scrollIntoView({ block: 'start' });
+}
+restoreTabs();
+window.addEventListener('hashchange', restoreTabs);
+window.addEventListener('popstate', restoreTabs);
+window.addEventListener('pageshow', restoreTabs);
+
+function enhanceCarousel(region) {
+  const slides = Array.from(region.querySelectorAll('.hero-slide'));
+  const position = region.querySelector('.slide-position');
+  const announcement = region.querySelector('[aria-live]');
+  let index = 0;
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== index;
+      slide.setAttribute('aria-hidden', String(i !== index));
+    });
+    position.textContent = (index + 1) + ' / ' + slides.length;
+  }
+  region.querySelectorAll('[data-slide]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      region.dataset.interacted = '';
+      show(index + (button.dataset.slide === 'prev' ? -1 : 1));
+      announcement.textContent = position.textContent + ' · ' + slides[index].dataset.name;
+    });
+  });
+  region.setAttribute('aria-roledescription', '캐러셀');
+  region.classList.add('carousel-ready');
+  position.hidden = false;
+  show(0);
+}
+enhanceCarousel(document.querySelector('.hero-feature'));
+
+const dialog = document.getElementById('image-viewer');
+if (typeof dialog.showModal === 'function') {
+  const viewerTitle = document.getElementById('viewer-title');
+  const frame = dialog.querySelector('.viewer-image');
+  const enlarged = frame.querySelector('img');
+  const previous = document.getElementById('viewer-prev');
+  const next = document.getElementById('viewer-next');
+  const size = document.getElementById('viewer-size');
+  const close = document.getElementById('viewer-close');
+  const buttons = Array.from(document.querySelectorAll('[data-enlarge]'));
+  let opener;
+  let images = [];
+  let index = 0;
+  let backdropPress = false;
+
+  function originalSize(show) {
+    frame.classList.toggle('original', show);
+    size.setAttribute('aria-pressed', String(show));
+    frame.scrollTo(0, 0);
+  }
+  function display(position) {
+    index = (position + images.length) % images.length;
+    const source = images[index];
+    const photo = source.dataset.imageId ? document.getElementById(source.dataset.imageId) : source.querySelector('img');
+    const caption = source.dataset.imageId ? 'Limdusk 게임 플레이 영상 포스터' : source.closest('figure').querySelector('figcaption').textContent.trim();
+    viewerTitle.textContent = (index + 1) + ' / ' + images.length + ' · ' + caption;
+    enlarged.width = Number(photo.getAttribute('width'));
+    enlarged.height = Number(photo.getAttribute('height'));
+    enlarged.alt = photo.alt;
+    enlarged.src = photo.currentSrc || photo.src;
+    previous.hidden = next.hidden = images.length < 2;
+    originalSize(false);
+  }
+
+  buttons.forEach(button => {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      opener = button;
+      const gallery = button.closest('[data-gallery]')?.dataset.gallery;
+      images = gallery ? buttons.filter(item => item.closest('[data-gallery]')?.dataset.gallery === gallery) : [button];
+      display(images.indexOf(button));
+      dialog.showModal();
+      close.focus({ preventScroll: true });
+    });
+  });
+  previous.addEventListener('click', () => display(index - 1));
+  next.addEventListener('click', () => display(index + 1));
+  size.addEventListener('click', () => originalSize(size.getAttribute('aria-pressed') !== 'true'));
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('keydown', event => {
+    if (frame.classList.contains('original') || images.length < 2 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    display(index + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  dialog.addEventListener('pointerdown', event => { backdropPress = event.target === dialog; });
+  dialog.addEventListener('click', event => {
+    if (backdropPress && event.target === dialog) dialog.close();
+    backdropPress = false;
+  });
+  dialog.addEventListener('close', () => {
+    enlarged.removeAttribute('src');
+    opener?.focus({ preventScroll: true });
+  });
+}
+
+
+
+// The official player needs a web origin. File and no-script readers retain the watch link.
+function enhanceGameplay() {
+  const frame = document.querySelector('.gameplay-frame');
+  const poster = frame.querySelector('.gameplay-poster');
+  const figure = frame.closest('figure');
+  function note(message) {
+    let hint = figure.querySelector('.gameplay-hint');
+    if (!hint) {
+      hint = document.createElement('p');
+      hint.className = 'gameplay-hint';
+      hint.setAttribute('role', 'status');
+      figure.append(hint);
+    }
+    hint.textContent = message;
+  }
+  if (!['http:', 'https:'].includes(location.protocol)) {
+    poster.setAttribute('aria-label', 'YouTube에서 Limdusk 게임 플레이 영상 재생');
+    note('로컬 파일에서는 YouTube에서 재생합니다.');
+    return;
+  }
+  const play = document.createElement('button');
+  play.type = 'button';
+  play.className = poster.className;
+  play.setAttribute('aria-label', poster.getAttribute('aria-label'));
+  play.append(...poster.childNodes);
+  poster.replaceWith(play);
+  play.addEventListener('click', () => {
+    if (!navigator.onLine) {
+      note('인터넷에 연결한 뒤 재생하세요.');
+      return;
+    }
+    const url = new URL('https://www.youtube-nocookie.com/embed/CrTouoRvQN0');
+    url.searchParams.set('autoplay', '1');
+    url.searchParams.set('playsinline', '1');
+    url.searchParams.set('origin', location.origin);
+    const player = document.createElement('iframe');
+    player.title = 'Limdusk 게임 플레이 영상 · ANTI-LIKE';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.src = url.href;
+    figure.querySelector('.gameplay-hint')?.remove();
+    play.hidden = true;
+    frame.append(player);
+    player.focus();
+  });
+}
+enhanceGameplay();
+
+
+</script>
+
+</body>
+</html>
