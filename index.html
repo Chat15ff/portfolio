@@ -741,6 +741,7 @@ h4 {
 .workflow strong { margin-inline-start: .15rem; font-size: 1.03rem; }
 .workflow li strong::after { content: ""; display: block; margin-bottom: .4rem; }
 .trailer { align-self: end; justify-self: end; }
+.trailer-top { justify-self: start; margin-top: .15rem; }
 .luna-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin-top: 1.7rem; }
 .luna-slot h4 { font-size: 1.13rem; margin-bottom: .65rem; }
 .luna-slot .image-button { aspect-ratio: 16 / 9; background: var(--night); }
@@ -1353,6 +1354,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <article class="project case" id="luna" aria-labelledby="luna-title" data-gallery="luna">
         <header class="case-head"><div class="case-heading"><p class="eyebrow">스토리 분기 QA</p>
           <h3 id="luna-title">Project:Luna</h3><p class="metadata"><span class="nb">사이버펑크 바텐더 게임 ·</span> <span class="nb">12인 팀 ·</span> <span class="nb">서포터</span></p>
+          <div class="trailer trailer-top"><a href="https://www.youtube.com/watch?v=HUIE3sKFfqw">[Project LUNA] Demo Trailer</a></div>
           <p class="case-intro">스토리 분기마다 선행 대화를 다시 거쳐야 했습니다. Story Regression Workbench v0.13.0에서는 분기를 반복 실행하고, 원하는 대사·선택지로 이동하거나 실패한 스텝을 기록에서 찾을 수 있습니다.</p></div></header>
         <figure id="luna-live" style="margin-block-start:1.4rem">
           <video width="2470" height="884" controls preload="none" playsinline
@@ -1367,7 +1369,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <span id="luna-live-caption" class="caption-steps"><span>0:02 오른쪽 Workbench에서 ‘테스트 실행’을 누르면 Unity가 Play 모드로 들어갑니다.</span> <span>1:35 왼쪽 Game 창에 선택지가 뜨고 선택에 따른 대사가 이어집니다.</span> <span>3:16 같은 작업의 결과에서 A·B 두 회차 모두 통과한 것을 확인합니다.</span></span>
           </figcaption>
         </figure>
-        <div class="trailer"><a href="https://www.youtube.com/watch?v=HUIE3sKFfqw">[Project LUNA] Demo Trailer</a></div>
         <p class="clip-origin"><strong>실제 실행 기록으로 재구성</strong> · 0.12.7 배포 가이드의 11월 12일 화면과 11월 13일·16일의 별도 실행 기록을 사용했습니다.</p><div class="luna-slots"><section class="luna-slot" id="luna-run" data-luna-slot="run"><h4>실행</h4>
       <!-- LUNA_MEDIA_RUN_START -->
       <figure class="clip">
