@@ -742,6 +742,23 @@ h4 {
 .workflow li strong::after { content: ""; display: block; margin-bottom: .4rem; }
 .trailer { align-self: end; justify-self: end; }
 .trailer-top { justify-self: start; margin-top: .15rem; }
+/* 프로젝트 제목 옆 상태 태그 */
+.status-tag {
+  display: inline-block;
+  margin-left: .55rem;
+  padding: .28em .7em;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.status-tag.is-stopped { color: #6a4a2c; background: #efe3d3; border-color: #cbb08f; }
+.status-tag.is-shown { color: #1f5a3c; background: #d8ebdf; border-color: #93bea4; }
+@media print { .status-tag { background: none; } }
 .luna-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin-top: 1.7rem; }
 .luna-slot h4 { font-size: 1.13rem; margin-bottom: .65rem; }
 .luna-slot .image-button { aspect-ratio: 16 / 9; background: var(--night); }
@@ -1224,7 +1241,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       <article class="project case" id="jrpg" aria-labelledby="jrpg-title" data-gallery="jrpg">
         <header class="case-head"><div class="case-heading"><p class="eyebrow">MVP 검증과 레벨 설계</p>
-          <h3 id="jrpg-title">JRPG-MainGame</h3><p class="metadata"><span class="nb">실시간 턴제 JRPG ·</span> <span class="nb">KBC 11명 ·</span> <span class="nb">Unreal Engine 5.7 ·</span> <span class="nb">2026.01.20–06.02 ·</span> <span class="nb">QA 주담당·PM 보조</span></p>
+          <h3 id="jrpg-title">JRPG-MainGame <span class="status-tag is-stopped">중단</span></h3><p class="metadata"><span class="nb">실시간 턴제 JRPG ·</span> <span class="nb">KBC 11명 ·</span> <span class="nb">Unreal Engine 5.7 ·</span> <span class="nb">2026.01.20–06.02 ·</span> <span class="nb">QA 주담당·PM 보조</span></p>
           <p class="case-intro">MVP에서 플레이 루프가 이어지는지 확인하려고 기능 명세를 검토하고, 구현 단계별 완료 기준과 QA 체크리스트를 작성했습니다. PM을 보조하며 Notion에 작업 티켓을 발행했습니다.</p></div><div class="field-note"><h4>무드샷에서 플레이어의 동선으로</h4>
     <p>레벨별 분위기 이미지는 있었지만 경험 목표와 소품 배치를 연결한 평면도가 빠져 있었습니다. 필요한 리소스가 제작 범위와 어긋나자 팀은 평면도부터 다시 만들었습니다. 동선의 주요 지점에 맞춰 키아트를 다시 그리고, 같은 리소스를 여러 구간에 쓸 수 있도록 레벨을 재구성했습니다.</p>
     <p class="retro"><strong>회고</strong> 팀은 프로토타입 검증 단계에서 해산했습니다. 실시간 턴제의 핵심 재미를 일찍 합의하고, 빠진 명세와 일정 위험을 먼저 드러낼 필요가 있었습니다.</p></div></header>
@@ -1235,7 +1252,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </article>
       <article class="project case" id="mjs" aria-labelledby="mjs-title" data-gallery="mjs">
         <header class="case-head"><div class="case-heading"><p class="eyebrow">액션 RPG 테크 데모</p>
-          <h3 id="mjs-title">MJS</h3><p class="metadata"><span class="nb">TrueSync 7명 ·</span> <span class="nb">Unreal Engine 5.8 ·</span> <span class="nb">2026년 여름 ·</span> <span class="nb">초기 LD·PM,</span> <span class="nb">이후 PD·PM·LD·QA</span></p>
+          <h3 id="mjs-title">MJS <span class="status-tag is-stopped">중단</span></h3><p class="metadata"><span class="nb">TrueSync 7명 ·</span> <span class="nb">Unreal Engine 5.8 ·</span> <span class="nb">2026년 여름 ·</span> <span class="nb">초기 LD·PM,</span> <span class="nb">이후 PD·PM·LD·QA</span></p>
           <p class="case-intro sent"><span>전투에서 무엇을 구현할지 개발자와 합의하고, 직접 작성한 기획서를 QA와 작업 관리에 연결했습니다.</span> <span>핵심 전투 시스템은 프로토타입까지 구현했고, 필요한 아트 인력을 구인하지 못해 팀이 해산했습니다.</span></p></div></header>
         <div class="tab-set" data-tabset="mjs">
 <nav class="case-nav" aria-label="MJS 역할별 기록"><a href="#mjs-design">기획</a>
@@ -1297,7 +1314,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </article>
       <article class="project case" id="limdusk" aria-labelledby="limdusk-title" data-gallery="limdusk">
         <header class="case-head"><div class="case-heading"><p class="eyebrow">시연 일정과 리소스 검수</p>
-          <h3 id="limdusk-title">Limdusk</h3><p class="metadata"><span class="nb">턴제 전략 RPG ·</span> <span class="nb">Unity 6 ·</span> <span class="nb">Anti-Like ·</span> <span class="nb">2026.09 합류 ·</span> <span class="nb">QA 담당·PM 보조</span></p>
+          <h3 id="limdusk-title">Limdusk <span class="status-tag is-shown">전시 완료</span></h3><p class="metadata"><span class="nb">턴제 전략 RPG ·</span> <span class="nb">Unity 6 ·</span> <span class="nb">Anti-Like ·</span> <span class="nb">2026.09 합류 ·</span> <span class="nb">QA 담당·PM 보조</span></p>
           <p class="case-intro">덱을 구성해 전투하는 게임에 2학기부터 참여했습니다. 빌드 실행, 로비 진입, 전투 진행과 종료를 직접 플레이하며 확인할 조건을 정하고, 시연에 필요한 리소스의 <span class="nb">제작·반영·검수를</span> 추적했습니다.</p></div><figure class="evidence gameplay"><div class="gameplay-frame">
 <a class="gameplay-poster" href="https://www.youtube.com/watch?v=CrTouoRvQN0" aria-label="Limdusk 게임 플레이 영상 재생">
 <img id="lim-poster-image" width="1920" height="1080" loading="lazy" decoding="async" src="assets/16-537f3a9aec.png" alt="사막 철길의 전투 격자와 카드, 전투 개시 버튼"><span class="gameplay-play" aria-hidden="true">▶</span></a></div>
