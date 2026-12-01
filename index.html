@@ -961,7 +961,8 @@ h4 {
 .bd-block-text { grid-template-columns: minmax(0, 1fr); }
 .bd-block-text .bd-facts { max-width: none; }
 /* 기본 배율: 원본의 80% */
-@media screen and (min-width: 900px) { html { zoom: .8; } }
+/* html에 걸면 브라우저에 따라 오른쪽과 아래에 빈 스크롤 영역이 생겨 body에 건다 */
+@media screen and (min-width: 900px) { body { zoom: .8; } html { overflow-x: clip; } }
 .bd-block h4, .arch h4 { font-size: clamp(1.12rem, 1.6vw, 1.38rem); line-height: 1.4; }
 .bd-facts { margin: 1rem 0 0; }
 .bd-facts > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem .9rem; padding-block: .55rem; border-top: 1px solid var(--line); }
