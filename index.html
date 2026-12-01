@@ -962,6 +962,8 @@ h4 {
   .sent > span { display: block; }
   .case-head:has(.case-heading:only-child) .case-intro.sent { max-width: none; }
   .case-panel .flow-head p { max-width: none; }
+  .case-head .case-intro.intro-wide { max-width: none; }
+  .case-intro.intro-wide > span { text-wrap: balance; }
   .betterdev .usage-panel .section-heading p, .betterdev .usage-panel .usage-note, .betterdev .usage-panel .scope-note { max-width: none; }
 }
 .experience .career { margin-top: 0; border-top: 0; padding-top: 0; }
@@ -1357,7 +1359,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <header class="case-head"><div class="case-heading"><p class="eyebrow">스토리 분기 QA</p>
           <h3 id="luna-title">Project:Luna</h3><p class="metadata"><span class="nb">사이버펑크 바텐더 게임 ·</span> <span class="nb">12인 팀 ·</span> <span class="nb">서포터</span></p>
           <div class="trailer trailer-top"><a href="https://www.youtube.com/watch?v=HUIE3sKFfqw">[Project LUNA] Demo Trailer</a></div>
-          <p class="case-intro">스토리 분기마다 선행 대화를 다시 거쳐야 했습니다. Story Regression Workbench v0.13.0에서는 분기를 반복 실행하고, 원하는 대사·선택지로 이동하거나 실패한 스텝을 기록에서 찾을 수 있습니다.</p></div></header>
+          <p class="case-intro sent intro-wide"><span>스토리 분기마다 선행 대화를 다시 거쳐야 했습니다.</span> <span>분기를 반복 실행하는 조건과, 원하는 대사·선택지로 이동하거나 실패한 스텝을 찾기 위해 AI로 도구를 만들어, 리소스 검수, 회귀/반복 테스트를 진행하거나, 실패한 스텝을 기록에서 찾을 수 있게 했습니다.</span></p></div></header>
         <figure id="luna-live" style="margin-block-start:1.4rem">
           <video width="2470" height="884" controls preload="none" playsinline
             aria-labelledby="luna-live-title" aria-describedby="luna-live-caption"
