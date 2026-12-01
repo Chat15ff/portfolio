@@ -1269,10 +1269,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <p class="case-intro sent"><span>전투에서 무엇을 구현할지 개발자와 합의하고, 직접 작성한 기획서를 QA와 작업 관리에 연결했습니다.</span> <span>핵심 전투 시스템은 프로토타입까지 구현했고, 필요한 아트 인력을 구인하지 못해 팀이 해산했습니다.</span></p></div></header>
         <div class="tab-set" data-tabset="mjs">
 <nav class="case-nav" aria-label="MJS 역할별 기록"><a href="#mjs-design">기획</a>
-<a href="#mjs-qa">QA</a>
-<a href="#mjs-wiki">Wiki</a>
 <a href="#mjs-pm">PM</a>
-<a href="#mjs-skill">Skill</a></nav>
+<a href="#mjs-wiki">Wiki</a>
+<a href="#mjs-skill">Skill</a>
+<a href="#mjs-qa">QA</a></nav>
 <section class="case-panel" id="mjs-design" aria-label="MJS 역할별 기록 기획">
 <div class="case-spread"><div class="case-copy"><h4>적을 바꾸는 순간과 전투를 벗어나는 순간</h4><p>여러 적 사이에서 대상을 빠르게 바꾸고, 체력이 낮으면 즉시 락온을 풀 수 있어야 했습니다. 자동 타게팅이 이탈을 막지 않도록 개발자와 조건을 맞춘 뒤 타게팅·카메라 기획서 초안을 쓰고 기본 수치를 조정했습니다.</p><div class="source-links"><a href="https://drive.google.com/file/d/1OfV9UOjAHtJtNlvK9ZoeXCmqaAwdweZ_/view">타게팅 기획서</a>
 <a href="https://app.notion.com/p/97f3fb583e14822e97920180e4923c56#a023fb583e1482dea803812aaec0c900">예외 조건 협의 기록</a></div></div><div class="case-media"><figure class="evidence">
@@ -1283,14 +1283,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <figcaption>타게팅 프로토타입 영상 발췌 · 더미 적과 대상 표식</figcaption>
   </figure></div></div>
 </section>
-<section class="case-panel" id="mjs-qa" aria-label="MJS 역할별 기록 QA">
-<div class="case-spread"><div class="case-copy"><h4>하드타게팅 중 카메라 회전을 3회 재현했습니다</h4><p>에디터에서 더미 마네킹에 하드타게팅을 걸고 계속 앞으로 이동하자 카메라가 대상 주변을 회전했습니다. 같은 조건으로 시도한 3회 모두 재현되어 환경과 순서, 영상을 이슈 티켓에 남겼습니다.</p><div class="source-links"><a href="https://app.notion.com/p/97f3fb583e14822e97920180e4923c56#a5b3fb583e148372a324011e90c6e304">재현 티켓 원본</a></div></div><div class="case-media"><figure class="evidence">
-    <button type="button" class="image-button" data-enlarge disabled aria-label="7월 1일 카메라 이슈 티켓의 재현 스텝과 빈도 확대">
-      <img width="906" height="1297" loading="lazy" decoding="async" src="assets/10-88507200b9.webp" alt="7월 1일 카메라 이슈 티켓의 재현 스텝과 빈도">
-      <span class="zoom-label" aria-hidden="true">확대</span>
-    </button>
-    <figcaption>7월 1일 이슈 티켓 · 더미 마네킹에 하드타게팅 후 전진, 재현 빈도 3/3</figcaption>
-  </figure></div></div>
+<section class="case-panel" id="mjs-pm" aria-label="MJS 역할별 기록 PM">
+<div class="case-spread dashboard-record dashboard-first"><div class="case-copy"><h4>개인 작업과 일정을 한 화면에서 확인했습니다</h4><p>할당된 작업의 진행 상태와 목표일을 보고, 옆의 달력에서 회의 일정을 확인했습니다.</p></div><div class="case-media"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="MJS 개인 작업 화면의 상태별 작업 차트, 할당 작업 목록과 회의 달력 확대">
+    <img width="2560" height="1392" loading="lazy" decoding="async" src="assets/10-6ca5464f70.png" alt="MJS 개인 작업 화면의 상태별 작업 차트, 할당 작업 목록과 회의 달력"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>개인 작업 화면 · 진행 중인 QA 일감 「P0 Exit Criteria / Smoke Test 기준 확정」의 목표일은 7월 25일로 표시됩니다.</figcaption></figure></div></div>
+<div class="flow-head flow-after"><h4>작업별 완료 기준을 세우고 티켓에 연결했습니다</h4>
+<p class="sent"><span>「[문서화 작업] 타게팅 시스템 관련 문서화」의 담당자는 구용준, 목표 기간은 6월 24–27일입니다.</span> <span>추적표에 <code>UTargetingComponent</code>를 기준으로 갖출 문서를 적고, Notion에서는 작업 티켓과 문서를 서로 연결했습니다.</span></p></div>
+<div class="tracker-sheet"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="MJS P0 추적표의 타게팅 문서화 행과 담당자, 목표일, 완료 기준 확대">
+    <img width="1825" height="537" loading="lazy" decoding="async" src="assets/11-d6d5781d24.png" alt="MJS P0 추적표의 타게팅 문서화 행과 담당자, 목표일, 완료 기준"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>P0 추적표 첫 행 · 구용준, 6월 24–27일. 완료 기준은 UTargetingComponent에 맞춘 타게팅 문서 세트입니다.</figcaption></figure></div>
+<div class="mjs-pair"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="타게팅 문서화 티켓의 담당자, 목표 기간, 진행 상태와 관련 문서 확대">
+    <img width="964" height="862" loading="lazy" decoding="async" src="assets/12-d90984d154.png" alt="타게팅 문서화 티켓의 담당자 구용준, 6월 24–27일 목표 기간, Complete 상태와 관련 문서"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption class="sent"><span>작업 티켓의 ‘관련 문서’에서 「타게팅 시스템」을 엽니다.</span> <span>티켓에는 담당자와 목표 기간, 최종 상태 <span class="nb">Complete가</span> 보입니다.</span></figcaption></figure><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="DOC HUB 타게팅 시스템 문서의 작업 속성에 연결된 문서화 티켓 확대">
+    <img width="540" height="437" loading="lazy" decoding="async" src="assets/13-da2ec07dca.png" alt="DOC HUB 타게팅 시스템 문서의 작업 속성에 연결된 문서화 티켓"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>DOC HUB 문서의 ‘작업’은 같은 「[문서화 작업] 타게팅 시스템 관련 문서화」 티켓으로 돌아갑니다.</figcaption></figure></div>
+<div class="source-links"><a href="https://app.notion.com/p/97f3fb583e14822e97920180e4923c56#6793fb583e148835fa7f3811b35338623">System Index 추적표</a><a href="https://app.notion.com/p/3893fb583e1481d1abd2cfb6326aae1c">타게팅 문서화 티켓</a><a href="https://drive.google.com/file/d/1OCkIeSqgVfs5GvbqAfcvHvrHPFd8mj0C/view">6월 작업일지</a></div>
 </section>
 <section class="case-panel" id="mjs-wiki" aria-label="MJS 역할별 기록 Wiki">
 <div class="case-spread"><div class="case-copy"><h4>시스템 색인에서 구현 규칙과 테스트 계획을 찾습니다</h4><p>Obsidian에 시스템별 기획서와 QA 계획을 연결했습니다. 타게팅 전환 규칙은 시스템 기획서에, 레벨별 해금과 보상은 진행 문서에 두었습니다.</p><pre class="file-tree" aria-label="위키 대표 경로"><code>docs/ProjectMJS/architecture/
@@ -1300,28 +1303,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 ├─ 04-level-design/level-progression.md
 └─ 07-qa-telemetry/p0-test-plan.md</code></pre><div class="source-links"><a href="https://drive.google.com/file/d/1DgNrEslWb9ddkQO-vHVBtnAehUbKwqrl/view">시스템 색인</a></div></div><div class="case-media"><figure class="evidence">
     <button type="button" class="image-button" data-enlarge disabled aria-label="MJS Obsidian 탐색기의 시스템·레벨·QA 폴더와 문서 연결 그래프 확대">
-      <img width="1921" height="1041" loading="lazy" decoding="async" src="assets/11-e1aef19020.webp" alt="MJS Obsidian 탐색기의 시스템·레벨·QA 폴더와 문서 연결 그래프">
+      <img width="1921" height="1041" loading="lazy" decoding="async" src="assets/14-e1aef19020.webp" alt="MJS Obsidian 탐색기의 시스템·레벨·QA 폴더와 문서 연결 그래프">
       <span class="zoom-label" aria-hidden="true">확대</span>
     </button>
     <figcaption>Obsidian 문서 구조 · 왼쪽의 기능별 폴더와 오른쪽의 문서 간 연결</figcaption>
   </figure></div></div>
 </section>
-<section class="case-panel" id="mjs-pm" aria-label="MJS 역할별 기록 PM">
-<div class="case-spread dashboard-record dashboard-first"><div class="case-copy"><h4>개인 작업과 일정을 한 화면에서 확인했습니다</h4><p>할당된 작업의 진행 상태와 목표일을 보고, 옆의 달력에서 회의 일정을 확인했습니다.</p></div><div class="case-media"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="MJS 개인 작업 화면의 상태별 작업 차트, 할당 작업 목록과 회의 달력 확대">
-    <img width="2560" height="1392" loading="lazy" decoding="async" src="assets/12-6ca5464f70.png" alt="MJS 개인 작업 화면의 상태별 작업 차트, 할당 작업 목록과 회의 달력"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>개인 작업 화면 · 진행 중인 QA 일감 「P0 Exit Criteria / Smoke Test 기준 확정」의 목표일은 7월 25일로 표시됩니다.</figcaption></figure></div></div>
-<div class="flow-head flow-after"><h4>작업별 완료 기준을 세우고 티켓에 연결했습니다</h4>
-<p class="sent"><span>「[문서화 작업] 타게팅 시스템 관련 문서화」의 담당자는 구용준, 목표 기간은 6월 24–27일입니다.</span> <span>추적표에 <code>UTargetingComponent</code>를 기준으로 갖출 문서를 적고, Notion에서는 작업 티켓과 문서를 서로 연결했습니다.</span></p></div>
-<div class="tracker-sheet"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="MJS P0 추적표의 타게팅 문서화 행과 담당자, 목표일, 완료 기준 확대">
-    <img width="1825" height="537" loading="lazy" decoding="async" src="assets/13-d6d5781d24.png" alt="MJS P0 추적표의 타게팅 문서화 행과 담당자, 목표일, 완료 기준"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>P0 추적표 첫 행 · 구용준, 6월 24–27일. 완료 기준은 UTargetingComponent에 맞춘 타게팅 문서 세트입니다.</figcaption></figure></div>
-<div class="mjs-pair"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="타게팅 문서화 티켓의 담당자, 목표 기간, 진행 상태와 관련 문서 확대">
-    <img width="964" height="862" loading="lazy" decoding="async" src="assets/14-d90984d154.png" alt="타게팅 문서화 티켓의 담당자 구용준, 6월 24–27일 목표 기간, Complete 상태와 관련 문서"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption class="sent"><span>작업 티켓의 ‘관련 문서’에서 「타게팅 시스템」을 엽니다.</span> <span>티켓에는 담당자와 목표 기간, 최종 상태 <span class="nb">Complete가</span> 보입니다.</span></figcaption></figure><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="DOC HUB 타게팅 시스템 문서의 작업 속성에 연결된 문서화 티켓 확대">
-    <img width="540" height="437" loading="lazy" decoding="async" src="assets/15-da2ec07dca.png" alt="DOC HUB 타게팅 시스템 문서의 작업 속성에 연결된 문서화 티켓"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>DOC HUB 문서의 ‘작업’은 같은 「[문서화 작업] 타게팅 시스템 관련 문서화」 티켓으로 돌아갑니다.</figcaption></figure></div>
-<div class="source-links"><a href="https://app.notion.com/p/97f3fb583e14822e97920180e4923c56#6793fb583e148835fa7f3811b35338623">System Index 추적표</a><a href="https://app.notion.com/p/3893fb583e1481d1abd2cfb6326aae1c">타게팅 문서화 티켓</a><a href="https://drive.google.com/file/d/1OCkIeSqgVfs5GvbqAfcvHvrHPFd8mj0C/view">6월 작업일지</a></div>
-</section>
 <section class="case-panel" id="mjs-skill" aria-label="MJS 역할별 기록 Skill">
 <div class="flow-head"><h4>기획서를 다듬고 발행하는 절차</h4><p><code>ck-production-doc-pipeline</code>에 문서 선택 기준과 변경 이력, Notion 발행 경로를 정했습니다.</p></div>
     <ol class="workflow"><li><strong>초안과 대상 문서</strong>타게팅·카메라 기획서 초안과 기본값을 작성했습니다. Codex가 태그로 관련 문서를 찾아 작성 규격에 맞게 정리했습니다.</li><li><strong>직접 대조</strong>기획 의도와 규칙, 예외가 유지되는지 확인하고 핵심 수치를 골라 코드와 대조했습니다.</li><li><strong>변경 이력과 발행</strong>버전·변경 요약을 갱신하고 판단 근거를 ADR에 기록했습니다. 승인한 문서를 Codex가 커넥터로 Notion의 Documents Wiki 내 DOC HUB에 게시했습니다.</li></ol><div class="source-links"><a href="https://drive.google.com/file/d/1h8iVL4R5YzG9Ftzu9HAkHD9XH0-1RRh3/view">SKILL.md 원본</a>
 <a href="https://drive.google.com/file/d/1_3mBg7pf1V3z05rn1Ge9xTota-nG7PzW/view">DOC HUB 발행 결정</a></div>
+</section>
+<section class="case-panel" id="mjs-qa" aria-label="MJS 역할별 기록 QA">
+<div class="case-spread"><div class="case-copy"><h4>하드타게팅 중 카메라 회전을 3회 재현했습니다</h4><p>에디터에서 더미 마네킹에 하드타게팅을 걸고 계속 앞으로 이동하자 카메라가 대상 주변을 회전했습니다. 같은 조건으로 시도한 3회 모두 재현되어 환경과 순서, 영상을 이슈 티켓에 남겼습니다.</p><div class="source-links"><a href="https://app.notion.com/p/97f3fb583e14822e97920180e4923c56#a5b3fb583e148372a324011e90c6e304">재현 티켓 원본</a></div></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="7월 1일 카메라 이슈 티켓의 재현 스텝과 빈도 확대">
+      <img width="906" height="1297" loading="lazy" decoding="async" src="assets/15-88507200b9.webp" alt="7월 1일 카메라 이슈 티켓의 재현 스텝과 빈도">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>7월 1일 이슈 티켓 · 더미 마네킹에 하드타게팅 후 전진, 재현 빈도 3/3</figcaption>
+  </figure></div></div>
 </section>
 </div>
       </article>
@@ -1478,13 +1478,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         <div id="record-library" data-tabset="record">
           <div class="research-nav" role="group" aria-label="BetterDev 기록 사례">
+            <a href="#seco-842">작업 상세</a>
             <a href="#history">AI 이력</a>
             <a href="#changes">변경 기록</a>
             <a href="#adr">ADR</a>
-            <a href="#seco-842">작업 상세</a>
             <a href="#ai-use">AI 사용</a>
             <a href="#architecture">아키텍처</a>
           </div>
+          <section class="research-panel" id="seco-842" aria-labelledby="seco-title">
+            <div>
+              <h3 id="seco-title">작업 상세에서 요청과 실행 결과를 함께 봅니다</h3>
+              <p>SECO-842에서는 어떤 원문을 재작성하도록 요청했는지, 에이전트가 무엇을 반영했는지, 결과물이 승인됐는지 한 화면에서 확인할 수 있습니다.</p>
+            </div>
+            <figure class="evidence">
+              <button type="button" class="image-button" data-enlarge disabled aria-label="SECO-842 작업 상세 확대">
+                <img width="2560" height="1440" loading="lazy" decoding="async" src="assets/38-afeca22111.webp" alt="SECO-842 작업 설명, Gemini-Rewriter 실행 결과 요약, 승인된 결과물">
+                <span class="zoom-label" aria-hidden="true">확대</span>
+              </button>
+              <figcaption>Second_Brain 실제 작업 · SECO-842</figcaption>
+            </figure>
+          </section>
+
           <section id="history" aria-label="AI 이력">
           <section class="research-panel" id="history-runs" aria-labelledby="history-title">
             <div>
@@ -1494,7 +1508,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
             <figure class="evidence">
               <button type="button" class="image-button" data-enlarge disabled aria-label="Second_Brain AI 이력 확대">
-                <img width="2560" height="1440" loading="lazy" decoding="async" src="assets/38-15cc714277.webp" alt="Second_Brain 작업의 AI 지시 및 실행 과정과 오른쪽의 결정 기록">
+                <img width="2560" height="1440" loading="lazy" decoding="async" src="assets/39-15cc714277.webp" alt="Second_Brain 작업의 AI 지시 및 실행 과정과 오른쪽의 결정 기록">
                 <span class="zoom-label" aria-hidden="true">확대</span>
               </button>
               <figcaption>Second_Brain 실제 작업 · AI 이력</figcaption>
@@ -1521,7 +1535,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <figure class="evidence">
           <button type="button" class="image-button" data-enlarge disabled aria-label="Second_Brain 실제 작업자별 보고서 확대">
-            <img width="2282" height="767" loading="lazy" decoding="async" src="assets/39-2f66b083a5.png" alt="Second_Brain 작업자별 화면의 일별 실행 수. 11월 16일부터 23일까지 차례로 12, 4, 0, 0, 0, 0, 5, 38회입니다.">
+            <img width="2282" height="767" loading="lazy" decoding="async" src="assets/40-2f66b083a5.png" alt="Second_Brain 작업자별 화면의 일별 실행 수. 11월 16일부터 23일까지 차례로 12, 4, 0, 0, 0, 0, 5, 38회입니다.">
             <span class="zoom-label" aria-hidden="true">확대</span>
           </button>
           <figcaption class="sent"><span>Second_Brain 실제 작업자별 보고서 · 11월 16–23일 전체 작업자의 실행은 총 59회였고, 11월 23일에 38회로 가장 많았습니다.</span> <span><span class="nb">작업 18건·58시간은</span> 이 페이지의 시연 데이터입니다.</span></figcaption>
@@ -1542,6 +1556,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
     </section>
           </section>
+
           <section class="research-panel" id="changes" aria-labelledby="changes-title">
             <div>
               <h3 id="changes-title">작업 완료와 결과물 승인을 따로 남겼습니다</h3>
@@ -1550,12 +1565,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
             <figure class="evidence">
               <button type="button" class="image-button" data-enlarge disabled aria-label="Second_Brain 변경 기록 확대">
-                <img width="2560" height="1440" loading="lazy" decoding="async" src="assets/40-0d16be3398.webp" alt="작업 상태가 완료로 바뀐 시점과 결과물이 승인된 시점이 따로 표시된 Second_Brain 변경 기록">
+                <img width="2560" height="1440" loading="lazy" decoding="async" src="assets/41-0d16be3398.webp" alt="작업 상태가 완료로 바뀐 시점과 결과물이 승인된 시점이 따로 표시된 Second_Brain 변경 기록">
                 <span class="zoom-label" aria-hidden="true">확대</span>
               </button>
               <figcaption>Second_Brain 실제 작업 · 변경 기록</figcaption>
             </figure>
           </section>
+
           <section class="research-panel" id="adr" aria-labelledby="adr-title">
             <div>
               <h3 id="adr-title">누가 정했고 누가 확인했는지 남겼습니다</h3>
@@ -1564,25 +1580,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
             <figure class="evidence">
               <button type="button" class="image-button" data-enlarge disabled aria-label="Second_Brain ADR 결정 기록 확대">
-                <img width="2560" height="1440" loading="lazy" decoding="async" src="assets/41-c1b0478042.webp" alt="BetterDev ADR에서 결정 이유, 결정 주체, 사람이 확인한 시간이 표시된 화면">
+                <img width="2560" height="1440" loading="lazy" decoding="async" src="assets/42-c1b0478042.webp" alt="BetterDev ADR에서 결정 이유, 결정 주체, 사람이 확인한 시간이 표시된 화면">
                 <span class="zoom-label" aria-hidden="true">확대</span>
               </button>
               <figcaption>Second_Brain 실제 결정 · ADR</figcaption>
             </figure>
           </section>
-          <section class="research-panel" id="seco-842" aria-labelledby="seco-title">
-            <div>
-              <h3 id="seco-title">작업 상세에서 요청과 실행 결과를 함께 봅니다</h3>
-              <p>SECO-842에서는 어떤 원문을 재작성하도록 요청했는지, 에이전트가 무엇을 반영했는지, 결과물이 승인됐는지 한 화면에서 확인할 수 있습니다.</p>
-            </div>
-            <figure class="evidence">
-              <button type="button" class="image-button" data-enlarge disabled aria-label="SECO-842 작업 상세 확대">
-                <img width="2560" height="1440" loading="lazy" decoding="async" src="assets/42-afeca22111.webp" alt="SECO-842 작업 설명, Gemini-Rewriter 실행 결과 요약, 승인된 결과물">
-                <span class="zoom-label" aria-hidden="true">확대</span>
-              </button>
-              <figcaption>Second_Brain 실제 작업 · SECO-842</figcaption>
-            </figure>
-          </section>
+
           <section class="bd-doc" id="ai-use" aria-labelledby="ai-use-title">
             <header class="bd-doc-head">
               <h3 id="ai-use-title">Skill, Agent, Harness를 노트와 설정으로 정의해 사용합니다</h3>
