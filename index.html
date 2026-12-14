@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#e7ebf0">
   <meta name="description" content="게임 기획과 QA를 맡은 구용준의 포트폴리오. JRPG-MainGame, MJS, Limdusk, Project:Luna 사례와 작업 기록을 연결하는 Obsidian 플러그인 BetterDev를 소개합니다.">
   <title>구용준 포트폴리오 | 게임 기획·QA·BetterDev</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
 @font-face {
   font-family: "Pretendard";
@@ -23,6 +25,11 @@
 }
 
 :root {
+  --fw-regular: 400;
+  --fw-semibold: 620;
+  --fw-bold: 680;
+  --fw-heading: 760;
+  --fw-display: 800;
   --paper: #e7ebf0;
   --surface: #fff;
   --ink: #232c38;
@@ -39,7 +46,7 @@
   color-scheme: light;
   color: var(--ink);
   background: var(--paper);
-  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   font-synthesis: none;
   line-height: 1.7;
 }
@@ -64,11 +71,13 @@ p, dd, li, figcaption { text-wrap: pretty; }
 .caption-steps { display: block; margin-top: .3em; }
 .caption-steps > span { display: block; }
 h1, h2, h3 {
-  font-weight: 700;
+  font-weight: var(--fw-display);
   letter-spacing: -.048em;
   line-height: 1.18;
   text-wrap: balance;
 }
+h3 { font-weight: var(--fw-heading); }
+strong, b { font-weight: var(--fw-bold); }
 p { max-width: 63ch; }
 img { display: block; width: 100%; height: auto; }
 code { font-size: .92em; }
@@ -127,7 +136,7 @@ code { font-size: .92em; }
   gap: .6rem;
   min-height: 44px;
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   white-space: nowrap;
   text-decoration: none;
 }
@@ -141,7 +150,7 @@ code { font-size: .92em; }
   padding-block: clamp(64px, 6.2vw, 96px) clamp(54px, 5.55vw, 80px);
   border-bottom: 1px solid var(--line);
 }
-.eyebrow { font-size: .88rem; font-weight: 700; color: var(--accent); }
+.eyebrow { font-size: .88rem; font-weight: var(--fw-semibold); color: var(--accent); }
 .hero h1 {
   margin-block: .95rem 1.15rem;
   font-size: clamp(2.22rem, 4vw, 3.75rem);
@@ -159,11 +168,11 @@ code { font-size: .92em; }
   padding: .55rem 1.16rem;
   text-decoration: none;
   border-radius: 6px;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 .primary { background: var(--accent); color: white; }
 .primary:hover { background: var(--accent-dark); color: white; }
-.text-link { font-weight: 700; }
+.text-link { font-weight: var(--fw-semibold); }
 .hero-links .text-link, .footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .feature-card {
@@ -201,7 +210,7 @@ code { font-size: .92em; }
   color: #d5defa;
   font-size: .88rem;
 }
-.feature-action { color: #f6f8ff; font-weight: 700; }
+.feature-action { color: #f6f8ff; font-weight: var(--fw-semibold); }
 .feature-action:hover { text-decoration: underline; }
 
 .section-heading h2 { font-size: clamp(2.1rem, 3.55vw, 3.7rem); }
@@ -220,9 +229,9 @@ code { font-size: .92em; }
 .project:last-child { padding-bottom: 0; border-bottom: 0; }
 .project h3 { font-size: clamp(2rem, 3.4vw, 3.42rem); margin-top: .25rem; }
 .metadata { color: var(--muted); font-size: .91rem; margin-top: .6rem; }
-.lead { font-size: 1.1rem; font-weight: 700; margin-block: 1rem .6rem; }
+.lead { font-size: 1.1rem; font-weight: var(--fw-semibold); margin-block: 1rem .6rem; }
 .project-context { min-width: 0; }
-.project-outcome { color: var(--accent-dark); font-weight: 700; }
+.project-outcome { color: var(--accent-dark); font-weight: var(--fw-semibold); }
 .project-body .project-outcome { margin-top: .9rem; }
 .project-wide .project-outcome, .media-pair { grid-column: 1 / -1; }
 .media-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05rem; }
@@ -240,7 +249,7 @@ code { font-size: .92em; }
   letter-spacing: -.085em;
   font-variant-numeric: tabular-nums;
 }
-.stat span { font-weight: 700; font-size: 1.05rem; }
+.stat span { font-weight: var(--fw-semibold); font-size: 1.05rem; }
 .stat-block {
   background: var(--accent-soft);
   border-inline-start: 3px solid var(--accent);
@@ -257,7 +266,7 @@ code { font-size: .92em; }
   border-top: 1px solid var(--line);
   padding-block: .8rem;
 }
-.records dt { color: var(--accent-dark); font-weight: 700; word-break: keep-all; }
+.records dt { color: var(--accent-dark); font-weight: var(--fw-semibold); word-break: keep-all; }
 .project-body .records { margin-top: 1.05rem; }
 
 .evidence { min-width: 0; }
@@ -286,7 +295,7 @@ code { font-size: .92em; }
   border-radius: 5px;
   padding: .15rem .55rem;
   font-size: .83rem;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 .image-button:hover .zoom-label { background: #dce4ef; }
 figcaption { margin-top: .57rem; color: var(--muted); font-size: .91rem; }
@@ -308,7 +317,7 @@ figcaption a { display: inline-flex; align-items: center; min-height: 44px; marg
 }
 .research-diagram img { border: 1px solid var(--line); border-radius: 8px; }
 .research-intro h2 { font-size: clamp(2.8rem, 5vw, 4.95rem); }
-.research-intro .research-heading { font-size: clamp(1.21rem, 2.15vw, 1.72rem); font-weight: 700; color: inherit; line-height: 1.45; }
+.research-intro .research-heading { font-size: clamp(1.21rem, 2.15vw, 1.72rem); font-weight: var(--fw-semibold); color: inherit; line-height: 1.45; }
 .research-nav {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
@@ -330,7 +339,7 @@ figcaption a { display: inline-flex; align-items: center; min-height: 44px; marg
   word-break: keep-all;
   overflow-wrap: anywhere;
   font-size: .96rem;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 .research-nav a:hover { color: #fff; background: #243252; }
 .research-nav a[aria-selected="true"] {
@@ -392,7 +401,7 @@ figcaption a { display: inline-flex; align-items: center; min-height: 44px; marg
 .site-footer { border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
 .footer, .footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
 .footer { justify-content: space-between; padding-block: .7rem; }
-.footer span { font-weight: 700; }
+.footer span { font-weight: var(--fw-semibold); }
 .footer a { overflow-wrap: anywhere; }
 
 dialog {
@@ -496,6 +505,7 @@ body { background: var(--paper); }
 main { min-width: 0; }
 h4 {
   margin: 0;
+  font-weight: var(--fw-bold);
   line-height: 1.4;
   letter-spacing: -.035em;
   word-break: keep-all;
@@ -623,7 +633,7 @@ h4 {
   align-items: center;
   min-height: 44px;
   font-size: .91rem;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   color: var(--accent-dark);
   text-underline-offset: .28em;
 }
@@ -642,7 +652,7 @@ h4 {
   padding: .44rem clamp(.55rem, 1.75vw, 1.55rem);
   border-bottom: 3px solid transparent;
   color: var(--muted);
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   font-size: .95rem;
   text-decoration: none;
 }
@@ -680,7 +690,7 @@ h4 {
   gap: 1.1rem 1.7rem;
 }
 .workflow li { border-top: 1px solid #a6b4c5; padding: .85rem 0 0; }
-.workflow li::marker { color: var(--accent); font-weight: 700; font-size: .86rem; }
+.workflow li::marker { color: var(--accent); font-weight: var(--fw-semibold); font-size: .86rem; }
 .workflow strong { margin-inline-start: .15rem; font-size: 1.03rem; }
 .workflow li strong::after { content: ""; display: block; margin-bottom: .4rem; }
 .trailer { align-self: end; justify-self: end; }
@@ -694,7 +704,7 @@ h4 {
   border-radius: 0 6px 6px 0;
   background: #d9e1ec;
   color: #23384c;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   line-height: 1.65;
   word-break: keep-all;
 }
@@ -706,7 +716,7 @@ h4 {
   border-radius: 999px;
   border: 1px solid;
   font-size: .82rem;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   line-height: 1.2;
   letter-spacing: 0;
   vertical-align: middle;
@@ -729,7 +739,7 @@ h4 {
   min-height: 44px;
   color: var(--accent-dark);
   cursor: pointer;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   font-size: .89rem;
 }
 .clip-detail summary:hover { text-decoration: underline; }
@@ -752,11 +762,11 @@ h4 {
   font-variant-numeric: tabular-nums;
   background: var(--surface);
 }
-.tables caption { padding-bottom: .5rem; text-align: left; color: var(--accent-dark); font-weight: 700; }
+.tables caption { padding-bottom: .5rem; text-align: left; color: var(--accent-dark); font-weight: var(--fw-semibold); }
 .tables th, .tables td { padding: .68rem .55rem; text-align: end; border-bottom: 1px solid var(--line); }
 .tables tr > :first-child { text-align: start; }
 .tables thead { background: #d6dfe9; color: var(--ink); word-break: keep-all; }
-.tables tr:last-child > * { font-weight: 700; }
+.tables tr:last-child > * { font-weight: var(--fw-semibold); }
 .experience { background: #dbe2ea; }
 .experience-list { margin-top: 1.5rem; }
 .experience-list > div { grid-template-columns: minmax(8rem, .24fr) minmax(0, 1fr); }
@@ -865,7 +875,7 @@ h4 {
 }
 .hero-copy { container-type: inline-size; }
 .hero h1 {
-  font-family: "Portfolio Cover", "Pretendard", sans-serif;
+  font-family: "Portfolio Cover", "Pretendard Variable", "Pretendard", sans-serif;
   font-size: clamp(2rem, 13cqi, 53.25pt);
   line-height: 1.07;
   letter-spacing: 0;
@@ -873,7 +883,7 @@ h4 {
 }
 .hero h1 span:first-child, .hero-intro { color: #174d38; }
 .hero-intro {
-  font-family: "Portfolio Cover", "Pretendard", "Malgun Gothic", sans-serif;
+  font-family: "Portfolio Cover", "Pretendard Variable", "Pretendard", "Malgun Gothic", sans-serif;
   font-weight: 500;
   font-size: clamp(1.05rem, 4.4cqi, 17.25pt);
 }
@@ -912,7 +922,7 @@ h4 {
 .bd-facts { margin: 1rem 0 0; }
 .bd-facts > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .2rem .9rem; padding-block: .55rem; border-top: 1px solid var(--line); }
 .bd-facts > div:first-child { border-top: 0; padding-top: 0; }
-.bd-facts dt { font-weight: 700; font-size: .93rem; }
+.bd-facts dt { font-weight: var(--fw-semibold); font-size: .93rem; }
 .bd-facts dd { color: var(--muted); font-size: .96rem; }
 .bd-list { margin: .9rem 0 0; padding-left: 1.1rem; color: var(--muted); }
 .bd-list li + li { margin-top: .45rem; }
