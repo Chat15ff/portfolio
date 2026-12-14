@@ -60,7 +60,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 h1, h2, h3, h4, p, li, dd, dt, td, th, figcaption { overflow-wrap: anywhere; word-break: keep-all; }
 p, dd, li, figcaption { text-wrap: pretty; }
 .nb { white-space: nowrap; }
-.project-index span, .research-intro .research-heading, .nb-balance { text-wrap: balance; }
+.research-intro .research-heading, .nb-balance { text-wrap: balance; }
 .caption-steps { display: block; margin-top: .3em; }
 .caption-steps > span { display: block; }
 h1, h2, h3 {
@@ -222,41 +222,6 @@ code { font-size: .92em; }
 .section-heading .eyebrow + h2 { margin-top: .38rem; }
 .section-heading > p:not(.eyebrow) { margin-top: .95rem; color: var(--muted); }
 .projects { padding-block-start: clamp(46px, 5.1vw, 73px); }
-.project-index {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 1.35rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.project-index a {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: .18rem;
-  padding: .95rem 2.1rem .95rem 1.12rem;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-.project-index a::after {
-  position: absolute;
-  content: "";
-  width: .45rem;
-  height: .45rem;
-  inset-inline-end: .95rem;
-  inset-block-start: 1.58rem;
-  border-block-start: 1.5px solid var(--accent);
-  border-inline-end: 1.5px solid var(--accent);
-  transform: rotate(45deg);
-}
-.project-index a + a { border-inline-start: 1px solid var(--line); }
-.project-index a:hover { background: var(--accent-soft); }
-.project-index a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
-.project-index a:focus-visible { outline-offset: -4px; z-index: 1; }
-.project-index strong { font-size: 1.06rem; line-height: 1.4; }
-.project-index span { font-size: .89rem; color: var(--muted); word-break: keep-all; }
 
 .project {
   display: grid;
@@ -492,8 +457,6 @@ dialog::backdrop { background: #11192ddc; }
 @media (max-width: 900px) {
   .hero { gap: 1.35rem; }
   .project { gap: 1.2rem 1.75rem; }
-  .project-index a { padding-inline: .8rem 1.65rem; }
-  .project-index a::after { inset-inline-end: .72rem; }
   .records > div { grid-template-columns: minmax(0, 1fr); gap: .12rem; }
 }
 
@@ -506,9 +469,6 @@ dialog::backdrop { background: #11192ddc; }
   .hero { grid-template-columns: 1fr; padding-block: 2.7rem 2rem; gap: 1.55rem; }
   .hero h1 { font-size: clamp(1.88rem, 7.7vw, 3.24rem); }
   .hero-links { margin-top: 1.1rem; }
-  .project-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project-index a:nth-child(odd) { border-inline-start: 0; }
-  .project-index a:nth-child(n+3) { border-top: 1px solid var(--line); }
   .project, .research-intro, .research-panel, .usage-grid, .experience-grid { grid-template-columns: 1fr; }
   .media-pair { grid-template-columns: 1fr; }
   .project { gap: 1.05rem; }
@@ -1191,8 +1151,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <nav aria-label="포트폴리오">
         <a href="#experience">경험</a>
         <a href="#career">이력</a>
-        <a href="#projects">프로젝트</a>
         <a href="#betterdev">BetterDev</a>
+        <a href="#projects">프로젝트</a>
       </nav>
     </div>
   </header>
@@ -1245,226 +1205,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div><dt>AI 도구</dt><dd>기획자가 확인한 문서를 발행하는 절차를 정했습니다. 개인 연구에서는 AI 실행과 사람의 승인 기록을 같은 작업에 연결했습니다.</dd></div>
       </dl>
     </div></section>
-
-    <section class="wrap projects section-space" id="projects" aria-labelledby="projects-title">
-      <header class="section-heading">
-        <h2 id="projects-title">게임 프로젝트</h2>
-      </header>
-      <nav class="project-index" aria-label="게임 프로젝트 목록">
-        <a href="#jrpg"><strong>JRPG-MainGame</strong><span>MVP QA와 레벨 재작업</span></a>
-        <a href="#mjs"><strong>MJS</strong><span>전투 기획과 재현 티켓</span></a>
-        <a href="#limdusk"><strong>Limdusk</strong><span>시연 일정과 리소스 검수</span></a>
-        <a href="#luna"><strong>Project:Luna</strong><span>스토리 분기 재현</span></a>
-      </nav>
-
-      <article class="project case" id="jrpg" aria-labelledby="jrpg-title" data-gallery="jrpg">
-        <header class="case-head"><div class="case-heading"><p class="eyebrow">MVP 검증과 레벨 설계</p>
-          <h3 id="jrpg-title">JRPG-MainGame <span class="status-tag is-stopped">중단</span></h3><p class="metadata"><span class="nb">실시간 턴제 JRPG ·</span> <span class="nb">KBC 11명 ·</span> <span class="nb">Unreal Engine 5.7 ·</span> <span class="nb">2026.01.20–06.02 ·</span> <span class="nb">QA 주담당·PM 보조</span></p>
-          <p class="case-intro">MVP에서 플레이 루프가 이어지는지 확인하려고 기능 명세를 검토하고, 구현 단계별 완료 기준과 QA 체크리스트를 작성했습니다. PM을 보조하며 Notion에 작업 티켓을 발행했습니다.</p></div><div class="field-note"><h4>무드샷에서 플레이어의 동선으로</h4>
-    <p>레벨별 분위기 이미지는 있었지만 경험 목표와 소품 배치를 연결한 평면도가 빠져 있었습니다. 필요한 리소스가 제작 범위와 어긋나자 팀은 평면도부터 다시 만들었습니다. 동선의 주요 지점에 맞춰 키아트를 다시 그리고, 같은 리소스를 여러 구간에 쓸 수 있도록 레벨을 재구성했습니다.</p>
-    <p class="retro"><strong>회고</strong> 팀은 프로토타입 검증 단계에서 해산했습니다. 실시간 턴제의 핵심 재미를 일찍 합의하고, 빠진 명세와 일정 위험을 먼저 드러낼 필요가 있었습니다.</p></div></header>
-        <figure class="jrpg-footage"><video width="1720" height="720" controls playsinline preload="none" aria-label="JRPG-MainGame Build 1.4 탐색 플레이" aria-describedby="jrpg-footage-caption" poster="assets/07-1add765f4c.jpg">
-          <source src="assets/08-e674fcefa4.mp4" type="video/mp4">
-        </video><figcaption id="jrpg-footage-caption">JRPG-MainGame · Build 1.4 탐색 플레이</figcaption></figure>
-        <div class="source-links"><a href="https://app.notion.com/p/a723fb583e148301a50d010ae27cdf3b">프로젝트 회고</a></div>
-      </article>
-      <article class="project case" id="mjs" aria-labelledby="mjs-title" data-gallery="mjs">
-        <header class="case-head"><div class="case-heading"><p class="eyebrow">액션 RPG 테크 데모</p>
-          <h3 id="mjs-title">MJS <span class="status-tag is-stopped">중단</span></h3><p class="metadata"><span class="nb">TrueSync 7명 ·</span> <span class="nb">Unreal Engine 5.8 ·</span> <span class="nb">2026년 여름 ·</span> <span class="nb">초기 LD·PM,</span> <span class="nb">이후 PD·PM·LD·QA</span></p>
-          <p class="case-intro sent"><span>전투에서 무엇을 구현할지 개발자와 합의하고, 직접 작성한 기획서를 QA와 작업 관리에 연결했습니다.</span> <span>핵심 전투 시스템은 프로토타입까지 구현했고, 필요한 아트 인력을 구인하지 못해 팀이 해산했습니다.</span></p></div></header>
-        <div class="tab-set" data-tabset="mjs">
-<nav class="case-nav" aria-label="MJS 역할별 기록"><a href="#mjs-design">기획</a>
-<a href="#mjs-pm">PM</a>
-<a href="#mjs-wiki">Wiki</a>
-<a href="#mjs-skill">Skill</a>
-<a href="#mjs-qa">QA</a></nav>
-<section class="case-panel" id="mjs-design" aria-label="MJS 역할별 기록 기획">
-<div class="case-spread"><div class="case-copy"><h4>적을 바꾸는 순간과 전투를 벗어나는 순간</h4><p>여러 적 사이에서 대상을 빠르게 바꾸고, 체력이 낮으면 즉시 락온을 풀 수 있어야 했습니다. 자동 타게팅이 이탈을 막지 않도록 개발자와 조건을 맞춘 뒤 타게팅·카메라 기획서 초안을 쓰고 기본 수치를 조정했습니다.</p><div class="source-links"><a href="https://drive.google.com/file/d/1OfV9UOjAHtJtNlvK9ZoeXCmqaAwdweZ_/view">타게팅 기획서</a>
-<a href="https://app.notion.com/p/97f3fb583e14822e97920180e4923c56#a023fb583e1482dea803812aaec0c900">예외 조건 협의 기록</a></div></div><div class="case-media"><figure class="evidence">
-    <button type="button" class="image-button" data-enlarge disabled aria-label="더미 적을 향한 캐릭터와 타게팅 표식 확대">
-      <img width="1920" height="1080" loading="lazy" decoding="async" src="assets/09-12d145c96a.webp" alt="더미 적을 향한 캐릭터와 타게팅 표식">
-      <span class="zoom-label" aria-hidden="true">확대</span>
-    </button>
-    <figcaption>타게팅 프로토타입 영상 발췌 · 더미 적과 대상 표식</figcaption>
-  </figure></div></div>
-</section>
-<section class="case-panel" id="mjs-pm" aria-label="MJS 역할별 기록 PM">
-<div class="case-spread dashboard-record dashboard-first"><div class="case-copy"><h4>개인 작업과 일정을 한 화면에서 확인했습니다</h4><p>할당된 작업의 진행 상태와 목표일을 보고, 옆의 달력에서 회의 일정을 확인했습니다.</p></div><div class="case-media"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="MJS 개인 작업 화면의 상태별 작업 차트, 할당 작업 목록과 회의 달력 확대">
-    <img width="2560" height="1392" loading="lazy" decoding="async" src="assets/10-6ca5464f70.png" alt="MJS 개인 작업 화면의 상태별 작업 차트, 할당 작업 목록과 회의 달력"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>개인 작업 화면 · 진행 중인 QA 일감 「P0 Exit Criteria / Smoke Test 기준 확정」의 목표일은 7월 25일로 표시됩니다.</figcaption></figure></div></div>
-<div class="flow-head flow-after"><h4>작업별 완료 기준을 세우고 티켓에 연결했습니다</h4>
-<p class="sent"><span>「[문서화 작업] 타게팅 시스템 관련 문서화」의 담당자는 구용준, 목표 기간은 6월 24–27일입니다.</span> <span>추적표에 <code>UTargetingComponent</code>를 기준으로 갖출 문서를 적고, Notion에서는 작업 티켓과 문서를 서로 연결했습니다.</span></p></div>
-<div class="tracker-sheet"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="MJS P0 추적표의 타게팅 문서화 행과 담당자, 목표일, 완료 기준 확대">
-    <img width="1825" height="537" loading="lazy" decoding="async" src="assets/11-d6d5781d24.png" alt="MJS P0 추적표의 타게팅 문서화 행과 담당자, 목표일, 완료 기준"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>P0 추적표 첫 행 · 구용준, 6월 24–27일. 완료 기준은 UTargetingComponent에 맞춘 타게팅 문서 세트입니다.</figcaption></figure></div>
-<div class="mjs-pair"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="타게팅 문서화 티켓의 담당자, 목표 기간, 진행 상태와 관련 문서 확대">
-    <img width="964" height="862" loading="lazy" decoding="async" src="assets/12-d90984d154.png" alt="타게팅 문서화 티켓의 담당자 구용준, 6월 24–27일 목표 기간, Complete 상태와 관련 문서"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption class="sent"><span>작업 티켓의 ‘관련 문서’에서 「타게팅 시스템」을 엽니다.</span> <span>티켓에는 담당자와 목표 기간, 최종 상태 <span class="nb">Complete가</span> 보입니다.</span></figcaption></figure><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="DOC HUB 타게팅 시스템 문서의 작업 속성에 연결된 문서화 티켓 확대">
-    <img width="540" height="437" loading="lazy" decoding="async" src="assets/13-da2ec07dca.png" alt="DOC HUB 타게팅 시스템 문서의 작업 속성에 연결된 문서화 티켓"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>DOC HUB 문서의 ‘작업’은 같은 「[문서화 작업] 타게팅 시스템 관련 문서화」 티켓으로 돌아갑니다.</figcaption></figure></div>
-<div class="source-links"><a href="https://app.notion.com/p/97f3fb583e14822e97920180e4923c56#6793fb583e148835fa7f3811b35338623">System Index 추적표</a><a href="https://app.notion.com/p/3893fb583e1481d1abd2cfb6326aae1c">타게팅 문서화 티켓</a><a href="https://drive.google.com/file/d/1OCkIeSqgVfs5GvbqAfcvHvrHPFd8mj0C/view">6월 작업일지</a></div>
-</section>
-<section class="case-panel" id="mjs-wiki" aria-label="MJS 역할별 기록 Wiki">
-<div class="case-spread"><div class="case-copy"><h4>시스템 색인에서 구현 규칙과 테스트 계획을 찾습니다</h4><p>Obsidian에 시스템별 기획서와 QA 계획을 연결했습니다. 타게팅 전환 규칙은 시스템 기획서에, 레벨별 해금과 보상은 진행 문서에 두었습니다.</p><pre class="file-tree" aria-label="위키 대표 경로"><code>docs/ProjectMJS/architecture/
-├─ system-index.md
-├─ 03-system/targeting-system/
-│  └─ targeting-system-gdd.md
-├─ 04-level-design/level-progression.md
-└─ 07-qa-telemetry/p0-test-plan.md</code></pre><div class="source-links"><a href="https://drive.google.com/file/d/1DgNrEslWb9ddkQO-vHVBtnAehUbKwqrl/view">시스템 색인</a></div></div><div class="case-media"><figure class="evidence">
-    <button type="button" class="image-button" data-enlarge disabled aria-label="MJS Obsidian 탐색기의 시스템·레벨·QA 폴더와 문서 연결 그래프 확대">
-      <img width="1921" height="1041" loading="lazy" decoding="async" src="assets/14-e1aef19020.webp" alt="MJS Obsidian 탐색기의 시스템·레벨·QA 폴더와 문서 연결 그래프">
-      <span class="zoom-label" aria-hidden="true">확대</span>
-    </button>
-    <figcaption>Obsidian 문서 구조 · 왼쪽의 기능별 폴더와 오른쪽의 문서 간 연결</figcaption>
-  </figure></div></div>
-</section>
-<section class="case-panel" id="mjs-skill" aria-label="MJS 역할별 기록 Skill">
-<div class="flow-head"><h4>기획서를 다듬고 발행하는 절차</h4><p><code>ck-production-doc-pipeline</code>에 문서 선택 기준과 변경 이력, Notion 발행 경로를 정했습니다.</p></div>
-    <ol class="workflow"><li><strong>초안과 대상 문서</strong>타게팅·카메라 기획서 초안과 기본값을 작성했습니다. Codex가 태그로 관련 문서를 찾아 작성 규격에 맞게 정리했습니다.</li><li><strong>직접 대조</strong>기획 의도와 규칙, 예외가 유지되는지 확인하고 핵심 수치를 골라 코드와 대조했습니다.</li><li><strong>변경 이력과 발행</strong>버전·변경 요약을 갱신하고 판단 근거를 ADR에 기록했습니다. 승인한 문서를 Codex가 커넥터로 Notion의 Documents Wiki 내 DOC HUB에 게시했습니다.</li></ol><div class="source-links"><a href="https://drive.google.com/file/d/1h8iVL4R5YzG9Ftzu9HAkHD9XH0-1RRh3/view">SKILL.md 원본</a>
-<a href="https://drive.google.com/file/d/1_3mBg7pf1V3z05rn1Ge9xTota-nG7PzW/view">DOC HUB 발행 결정</a></div>
-</section>
-<section class="case-panel" id="mjs-qa" aria-label="MJS 역할별 기록 QA">
-<div class="case-spread"><div class="case-copy"><h4>기획 단계부터 테스트 기준을 세우고, 이슈는 재현해 기록했습니다</h4><p>타게팅·카메라 기획서를 쓰면서 엣지 케이스와, 구현 뒤 프로그래머가 확인할 테스트 목록을 따로 정리했습니다. 시스템별 QA 계획은 Obsidian 시스템 색인에서 기획서와 함께 찾을 수 있게 연결했고, P0 단계의 통과 기준과 스모크 테스트 범위를 정하는 일감을 맡았습니다.</p><p>에디터에서 발견한 이슈는 같은 조건으로 반복해 재현 빈도를 확인한 뒤 환경과 순서, 영상을 티켓에 남겼습니다. 더미 마네킹에 하드타게팅을 걸고 전진하면 카메라가 대상 주변을 도는 문제는 3회 모두 재현됐습니다.</p></div><div class="case-media"><figure class="evidence">
-    <button type="button" class="image-button" data-enlarge disabled aria-label="7월 1일 카메라 이슈 티켓의 재현 스텝과 빈도 확대">
-      <img width="906" height="1297" loading="lazy" decoding="async" src="assets/15-88507200b9.webp" alt="7월 1일 카메라 이슈 티켓의 재현 스텝과 빈도">
-      <span class="zoom-label" aria-hidden="true">확대</span>
-    </button>
-    <figcaption>7월 1일 이슈 티켓 · 더미 마네킹에 하드타게팅 후 전진, 재현 빈도 3/3</figcaption>
-  </figure></div></div>
-</section>
-</div>
-      </article>
-      <article class="project case" id="limdusk" aria-labelledby="limdusk-title" data-gallery="limdusk">
-        <header class="case-head"><div class="case-heading"><p class="eyebrow">시연 일정과 리소스 검수</p>
-          <h3 id="limdusk-title">Limdusk <span class="status-tag is-shown">전시 완료</span></h3><p class="metadata"><span class="nb">턴제 전략 RPG ·</span> <span class="nb">Unity 6 ·</span> <span class="nb">Anti-Like ·</span> <span class="nb">2026.09 합류 ·</span> <span class="nb">QA 담당·PM 보조</span></p>
-          <p class="case-intro">덱을 구성해 전투하는 게임에 2학기부터 참여했습니다. 빌드 실행, 로비 진입, 전투 진행과 종료를 직접 플레이하며 확인할 조건을 정하고, 시연에 필요한 리소스의 <span class="nb">제작·반영·검수를</span> 추적했습니다.</p></div><figure class="evidence gameplay"><div class="gameplay-frame">
-<a class="gameplay-poster" href="https://www.youtube.com/watch?v=CrTouoRvQN0" aria-label="Limdusk 게임 플레이 영상 재생">
-<img id="lim-poster-image" width="1920" height="1080" loading="lazy" decoding="async" src="assets/16-537f3a9aec.png" alt="사막 철길의 전투 격자와 카드, 전투 개시 버튼"><span class="gameplay-play" aria-hidden="true">▶</span></a></div>
-<figcaption><span>Limdusk 게임 플레이 영상</span><span class="gameplay-actions"><a href="https://www.youtube.com/watch?v=CrTouoRvQN0">YouTube에서 보기</a><button type="button" data-enlarge data-image-id="lim-poster-image" disabled>포스터 확대</button></span></figcaption></figure></header>
-        <div class="tab-set" data-tabset="lim">
-<nav class="case-nav" aria-label="Limdusk 작업 기록"><a href="#lim-pm">PM</a>
-<a href="#lim-wiki">Wiki</a>
-<a href="#lim-skill">Skill</a></nav>
-<section class="case-panel" id="lim-pm" aria-label="Limdusk 작업 기록 PM">
-<div class="case-spread"><div class="case-copy"><h4>마감일이 비어 있는 작업부터 확인했습니다</h4><p>파트 리드와 시연 일정과 작업 순서를 맞추고, 백로그에 마일스톤과 리소스를 연결했습니다. 10월 13일에는 담당자가 있는 작업 중 62건에 마감일이 없었습니다. 대시보드의 목록에서 작업별 담당자와 상태를 확인했습니다.</p><div class="source-links"><a href="https://app.notion.com/p/3f83fb583e148155a109d3d6a0220d83">10월 13일 운영 기록</a></div></div><div class="case-media"><figure class="evidence">
-    <button type="button" class="image-button" data-enlarge disabled aria-label="Notion BackLog 관리자 페이지 확대">
-      <img width="1920" height="979" loading="lazy" decoding="async" src="assets/17-da62446345.png" alt="Notion BackLog 관리자 페이지. 마감일 미등록 작업 62건, 할당된 작업 진행도, 할당되지 않은 작업 비율과 지연 작업 목록, 팀원별 작업 현황이 보인다">
-      <span class="zoom-label" aria-hidden="true">확대</span>
-    </button>
-    <figcaption>BackLog 관리자 페이지 · 마감일 미등록 작업 62건과 할당된 작업 진행도 60.00%. 아래에는 지연 작업 목록, 마감일 미등록 작업 목록, 팀원별 작업 현황이 표시됩니다.</figcaption>
-  </figure><figure class="evidence">
-    <button type="button" class="image-button" data-enlarge disabled aria-label="Notion Milestone 관리자 페이지 확대">
-      <img width="1920" height="975" loading="lazy" decoding="async" src="assets/18-1e2bd9eda4.png" alt="Notion Milestone 관리자 페이지. 왼쪽에 M1부터 M4까지 마일스톤별 작업과 진행률, 오른쪽에 작업 사이의 선후 관계를 이은 타임라인이 보인다">
-      <span class="zoom-label" aria-hidden="true">확대</span>
-    </button>
-    <figcaption>Milestone 관리자 페이지 · 왼쪽은 M1–M4 마일스톤별 작업과 진행률, 오른쪽은 주차별 작업을 선후 관계로 이은 타임라인입니다.</figcaption>
-  </figure></div></div>
-</section>
-<section class="case-panel" id="lim-wiki" aria-label="Limdusk 작업 기록 Wiki">
-<div class="case-spread"><div class="case-copy"><h4>프로젝트 색인에서 원문과 구현 근거까지 따라갑니다</h4>
-<p>Dropbox의 기획서·Master 표·리소스와 Unity 코드 판본을 출처로 남겼습니다. 프로젝트 색인은 11개 기능 세트와 파트별 설계를 안내하고, <code>_index</code>의 팀 규칙과 <code>_templates</code>의 양식은 문서 이름·버전·링크를 맞추는 기준이었습니다.</p>
-<p>기능별로 VIS에는 의도, PRD에는 요구사항과 수용 기준, GDD에는 규칙·예외, TDD에는 구현 방식을 담았습니다. 시스템별 문서에서 파트 간 데이터 계약, 리소스 체크리스트, QA 계획과 증거 등록부로 이어집니다.</p>
-</div><div class="case-media"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="Obsidian 전역 그래프와 펼쳐진 _index, _templates, AntiLike/architecture 문서 트리 확대">
-    <img width="1920" height="1033" loading="lazy" decoding="async" src="assets/19-56ef9ae027.jpg" alt="Obsidian 전역 그래프와 펼쳐진 _index, _templates, AntiLike/architecture 문서 트리"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>완료보고서에 남긴 Obsidian 전역 그래프 · 왼쪽은 펼친 폴더 트리이고 오른쪽의 점은 문서, 선은 문서 사이의 참조입니다.</figcaption></figure></div></div>
-<div class="case-spread wiki-example"><div class="case-copy"><h4>전투 문서에서 확인한 범위</h4>
-<p>기획과 코드가 다른 부분은 SearchLog에 조사 기록과 열린 질문으로 남겼습니다. 결정 이유는 ADR에, 바꾼 내용과 판본은 ChangeLog에 기록했습니다.</p>
-<p>9월 8일 가드·샷건·나이프의 기획값을 Unity 코드 판본 <code>11547613</code>과 대조했습니다. 11월 8일 전투 GDD v0.15.0에는 문서 검토 상태, 부분 구현, 빌드 실행 미검증이 따로 남아 있습니다.</p>
-<p class="archive-note">그래프는 운영 당시의 화면입니다. 보관본에는 9월 문서 12개와 11월에 추가한 프로젝트 레코드 1개가 남아 있습니다.</p></div><div class="case-media"><figure class="evidence">
-    <button type="button" class="image-button" data-enlarge disabled aria-label="왼쪽 BetterDev 문서 허브의 전투 파라미터 조사 기록과 오른쪽 같은 SearchLog의 코드 대조 결과 확대">
-      <img width="1920" height="1080" loading="lazy" decoding="async" src="assets/20-74263795ed.png" alt="왼쪽 BetterDev 문서 허브의 전투 파라미터 조사 기록과 오른쪽 같은 SearchLog의 코드 대조 결과">
-      <span class="zoom-label" aria-hidden="true">확대</span>
-    </button>
-    <figcaption>BetterDev 문서 허브에서 연 9월 8일 SearchLog · 가드·나이프·샷건의 기획값을 Unity 코드 판본 11547613과 정적으로 대조했습니다. 조사 기록에는 Unity 실행·빌드·테스트를 생략했다고 적혀 있습니다.</figcaption>
-  </figure></div></div>
-</section>
-<section class="case-panel" id="lim-skill" aria-label="Limdusk 작업 기록 Skill">
-<div class="case-spread"><div class="case-copy"><h4>스테이지 진입에 쓰이는 필드를 원문과 대조했습니다</h4><p>문서·프레젠테이션·스프레드시트 Skill로 Dropbox의 스테이지·타일·스킬 기획서를 읽고, 프로젝트의 GDD·TDD 양식에 맞춰 정리했습니다.</p><p>스테이지 진입에 쓰이는 필드와 참조 관계를 SearchLog에 표와 UML로 남겼습니다. 필드명·값·설명을 원문과 직접 대조하고, <code>Stage_MapList</code>가 가리키는 레벨디자인 목록의 저장 구조는 확인 질문으로 남겼습니다.</p><div class="source-links"><a href="https://app.notion.com/p/3dc3fb583e14800d94a4f8dd854b248b">SearchLog 작업일지</a></div></div><div class="case-media"><figure class="evidence">
-    <button type="button" class="image-button" data-enlarge disabled aria-label="10월 29일 Obsidian Skill 색인에 기록된 사용 도구와 문서 검사 규칙 확대">
-      <img width="1920" height="1033" loading="lazy" decoding="async" src="assets/21-e28a651c52.webp" alt="10월 29일 Obsidian Skill 색인에 기록된 사용 도구와 문서 검사 규칙">
-      <span class="zoom-label" aria-hidden="true">확대</span>
-    </button>
-    <figcaption>10월 29일 Skill 색인 · 원문을 읽는 도구, 작성 양식, 버전·링크 검사 도구</figcaption>
-  </figure><figure class="evidence">
-    <button type="button" class="image-button" data-enlarge disabled aria-label="스테이지 진입 조사 기록의 데이터 참조 관계도 확대">
-      <img width="1920" height="1033" loading="lazy" decoding="async" src="assets/22-26e4775ca3.webp" alt="스테이지 진입 조사 기록의 데이터 참조 관계도">
-      <span class="zoom-label" aria-hidden="true">확대</span>
-    </button>
-    <figcaption>스테이지 진입 SearchLog · Stage_MapList와 구조 미정인 레벨디자인 목록의 참조 관계</figcaption>
-  </figure></div></div>
-</section>
-</div>
-      </article>
-      <article class="project case" id="luna" aria-labelledby="luna-title" data-gallery="luna">
-        <header class="case-head"><div class="case-heading"><p class="eyebrow">스토리 분기 QA</p>
-          <h3 id="luna-title">Project:Luna</h3><p class="metadata"><span class="nb">사이버펑크 바텐더 게임 ·</span> <span class="nb">12인 팀 ·</span> <span class="nb">서포터</span></p>
-          <div class="trailer trailer-top"><a href="https://www.youtube.com/watch?v=HUIE3sKFfqw">[Project LUNA] Demo Trailer</a></div>
-          <p class="case-intro sent intro-wide"><span>스토리 분기마다 선행 대화를 다시 거쳐야 했습니다.</span> <span>분기를 반복 실행하는 조건과, 원하는 대사·선택지로 이동하거나 실패한 스텝을 찾기 위해 AI로 도구를 만들어, 리소스 검수, 회귀/반복 테스트를 진행하거나, 실패한 스텝을 <span class="nb">기록에서 찾을 수 있게 했습니다.</span></span></p></div></header>
-        <figure id="luna-live" style="margin-block-start:1.4rem">
-          <video width="2470" height="884" controls preload="none" playsinline
-            aria-labelledby="luna-live-title" aria-describedby="luna-live-caption"
-            title="Day 1 분기 A/B 실제 실행 · Unity Game과 Story Regression Workbench"
-            style="display:block;width:100%;height:auto;aspect-ratio:2470/884;object-fit:contain;border-radius:6px;background:var(--night)"
-            poster="assets/23-895680ea69.jpg">
-            <source src="assets/24-e7b368d28e.mp4" type="video/mp4">
-            Day 1 분기 A/B의 실제 실행 순서와 결과는 아래 설명에서 확인할 수 있습니다.
-          </video>
-          <figcaption><strong id="luna-live-title">Day 1 분기 A/B 실제 실행</strong> · 2026.12.01 · <span class="nb">Story Regression Workbench v0.13.0</span>
-            <span id="luna-live-caption" class="caption-steps"><span>0:02 오른쪽 Workbench에서 ‘테스트 실행’을 누르면 Unity가 Play 모드로 들어갑니다.</span> <span>1:35 왼쪽 Game 창에 선택지가 뜨고 선택에 따른 대사가 이어집니다.</span> <span>3:16 같은 작업의 결과에서 A·B 두 회차 모두 통과한 것을 확인합니다.</span></span>
-          </figcaption>
-        </figure>
-        <p class="clip-origin"><strong>실제 실행 기록으로 재구성</strong> · 0.12.7 배포 가이드의 11월 12일 화면과 11월 13일·16일의 별도 실행 기록을 사용했습니다.</p><div class="luna-slots"><section class="luna-slot" id="luna-run" data-luna-slot="run"><h4>실행</h4>
-      <!-- LUNA_MEDIA_RUN_START -->
-      <figure class="clip">
-      <video controls playsinline preload="metadata" width="1600" height="900" aria-label="실행 · 실제 실행 기록으로 재구성" aria-describedby="clip-caption-run" poster="assets/25-ae9fa723a6.webp">
-        <source src="assets/26-ab5f7221ce.mp4" type="video/mp4">
-        <track kind="captions" label="한국어" srclang="ko" src="assets/27-2629bff9c5.vtt">
-        아래의 정지 화면과 장면별 설명에서 실행 기록을 확인할 수 있습니다.
-      </video>
-      <figcaption id="clip-caption-run">Day 1의 A·B 경로를 실행합니다. 선택지와 다음 대사를 캡처한 11월 13일 작업은 두 회차 모두 통과했습니다.</figcaption></figure>
-      <!-- LUNA_MEDIA_RUN_END --></section><section class="luna-slot" id="luna-navigation" data-luna-slot="navigation"><h4>장면 이동</h4>
-      <!-- LUNA_MEDIA_NAVIGATION_START -->
-      <figure class="clip">
-      <video controls playsinline preload="metadata" width="1600" height="900" aria-label="장면 이동 · 실제 실행 기록으로 재구성" aria-describedby="clip-caption-navigation" poster="assets/28-18c67ff6b5.webp">
-        <source src="assets/29-d33ccb307d.mp4" type="video/mp4">
-        <track kind="captions" label="한국어" srclang="ko" src="assets/30-e6315c8d8e.vtt">
-        아래의 정지 화면과 장면별 설명에서 실행 기록을 확인할 수 있습니다.
-      </video>
-      <figcaption id="clip-caption-navigation">Day 1 바의 첫 선택지로 이동한 시작·완료 로그와, 거리 대사로 이동한 별도 미리보기 화면을 확인합니다.</figcaption></figure>
-      <!-- LUNA_MEDIA_NAVIGATION_END --></section><section class="luna-slot" id="luna-error" data-luna-slot="error"><h4>오류 기록</h4>
-      <!-- LUNA_MEDIA_ERROR_START -->
-      <figure class="clip">
-      <video controls playsinline preload="metadata" width="1600" height="900" aria-label="오류 기록 · 실제 실행 기록으로 재구성" aria-describedby="clip-caption-error" poster="assets/31-fb03b83440.webp">
-        <source src="assets/32-e950dcba02.mp4" type="video/mp4">
-        <track kind="captions" label="한국어" srclang="ko" src="assets/33-f1a30d515d.vtt">
-        아래의 정지 화면과 장면별 설명에서 실행 기록을 확인할 수 있습니다.
-      </video>
-      <figcaption id="clip-caption-error">11월 12일의 Powder 프리팹 누락과 11월 16일의 서빙 시간 초과를 구분해, 마지막 관측 위치와 원본 JSON을 확인합니다.</figcaption></figure>
-      <!-- LUNA_MEDIA_ERROR_END --></section></div><details class="clip-detail" id="luna-scenes"><summary>정지 화면과 장면별 설명</summary><div class="scene-grid"><section><h5>실행</h5><figure class="evidence">
-    <button type="button" class="image-button" data-enlarge disabled aria-label="Day 1 첫 분기에서 선택지 A와 B를 각각 실행한 결과 확대">
-      <img width="1918" height="974" loading="lazy" decoding="async" src="assets/34-49fb528a98.webp" alt="Day 1 첫 분기에서 선택지 A와 B를 각각 실행한 결과">
-      <span class="zoom-label" aria-hidden="true">확대</span>
-    </button>
-    <figcaption>11월 12일 가이드 화면 · Day 1 첫 분기 · 두 회차의 결과가 통과 2회, 실패 0회로 표시됩니다.</figcaption>
-  </figure><ol class="clip-transcript"><li><strong>프로필에서 테스트 실행</strong> Day 1 첫 분기를 고르면 A·B 경로의 기대값과 실행 버튼이 보입니다.</li>
-<li><strong>실행 중인 위치 확인</strong> 작업 500a8b8c의 실행 화면에 경과 시간 47초와 현재 스텝이 표시됩니다.</li>
-<li><strong>게임에 표시된 첫 선택지</strong> 다음 날 보존된 Day 1 실행에서 UI 검사가 두 선택지를 캡처했습니다.</li>
-<li><strong>A 경로로 이어진 대사</strong> 첫 번째 답을 고른 뒤 루나가 “그 칵테일이 올드 패션드였나요?”라고 묻습니다.</li>
-<li><strong>A·B 경로의 최종 결과</strong> 같은 작업에서 A와 B를 한 번씩 실행했고 두 회차 모두 통과했습니다.</li></ol></section><section><h5>장면 이동</h5><figure class="evidence">
-    <button type="button" class="image-button" data-enlarge disabled aria-label="대사·선택지 Point를 검색하고 선택하는 장면 이동 탭 확대">
-      <img width="1918" height="974" loading="lazy" decoding="async" src="assets/35-627cf21e21.webp" alt="대사·선택지 Point를 검색하고 선택하는 장면 이동 탭">
-      <span class="zoom-label" aria-hidden="true">확대</span>
-    </button>
-    <figcaption>11월 12일 가이드 화면 · 장면 이동 탭 · Day 1 바에서 선택한 83번 선택지와 ‘이 Point로 게임 이동’ 버튼이 보입니다.</figcaption>
-  </figure><ol class="clip-transcript"><li><strong>첫 선택지를 Point로 지정</strong> Day 1 바의 첫 선택지를 고르면 ‘이 Point로 게임 이동’ 버튼이 나타납니다.</li>
-<li><strong>이동 시작과 도착 확인</strong> Workbench 로그에 같은 선택지의 이동 시작과 완료가 22초 간격으로 남았습니다.</li>
-<li><strong>거리 대사에 도착한 게임 화면</strong> 별도 이동 기록에서는 거리의 첫 대사 “뭐야.”가 게임 화면에 표시됐습니다.</li></ol></section><section><h5>오류 기록</h5><figure class="evidence">
-    <button type="button" class="image-button" data-enlarge disabled aria-label="Day 3 첫 분기 준비 실패의 마지막 위치와 누락된 조주 프리팹 확대">
-      <img width="1918" height="974" loading="lazy" decoding="async" src="assets/36-92cdc424a2.webp" alt="Day 3 첫 분기 준비 실패의 마지막 위치와 누락된 조주 프리팹">
-      <span class="zoom-label" aria-hidden="true">확대</span>
-    </button>
-    <figcaption>11월 12일 가이드 화면 · Day 3 첫 분기 준비 실패 · 마지막 스텝과 조주 3단계의 Powder 프리팹 누락이 함께 기록됐습니다.</figcaption>
-  </figure><ol class="clip-transcript"><li><strong>11월 12일의 조주 준비 실패</strong> Day 3 첫 분기에 앞서 조주 3단계에서 멈췄습니다. Powder 기믹 프리팹이 빠져 있었습니다.</li>
-<li><strong>회차에 연결된 증거</strong> 같은 회차에 결과 JSON과 이벤트·입력을 담은 capture.json 링크가 남았습니다.</li>
-<li><strong>11월 16일의 서빙 시간 초과</strong> 별도 실행에서는 서빙 입력을 기다리다 PROFILE_TIMEOUT이 기록됐습니다.</li>
-<li><strong>마지막으로 관측한 스텝</strong> 마지막 기록은 bar_29 실행 직전입니다. 목표 분기의 시작점에는 도달하지 못했습니다.</li></ol></section></div></details>
-      </article>
-    </section>
 
     <section class="betterdev section-space" id="betterdev" data-gallery="betterdev" aria-labelledby="betterdev-title">
       <div class="wrap">
@@ -1710,6 +1450,220 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </section>
         </div>
       </div>
+    </section>
+
+    <section class="wrap projects section-space" id="projects" aria-labelledby="projects-title">
+      <header class="section-heading">
+        <h2 id="projects-title">게임 프로젝트</h2>
+      </header>
+
+      <article class="project case" id="jrpg" aria-labelledby="jrpg-title" data-gallery="jrpg">
+        <header class="case-head"><div class="case-heading"><p class="eyebrow">MVP 검증과 레벨 설계</p>
+          <h3 id="jrpg-title">JRPG-MainGame <span class="status-tag is-stopped">중단</span></h3><p class="metadata"><span class="nb">실시간 턴제 JRPG ·</span> <span class="nb">KBC 11명 ·</span> <span class="nb">Unreal Engine 5.7 ·</span> <span class="nb">2026.01.20–06.02 ·</span> <span class="nb">QA 주담당·PM 보조</span></p>
+          <p class="case-intro">MVP에서 플레이 루프가 이어지는지 확인하려고 기능 명세를 검토하고, 구현 단계별 완료 기준과 QA 체크리스트를 작성했습니다. PM을 보조하며 Notion에 작업 티켓을 발행했습니다.</p></div><div class="field-note"><h4>무드샷에서 플레이어의 동선으로</h4>
+    <p>레벨별 분위기 이미지는 있었지만 경험 목표와 소품 배치를 연결한 평면도가 빠져 있었습니다. 필요한 리소스가 제작 범위와 어긋나자 팀은 평면도부터 다시 만들었습니다. 동선의 주요 지점에 맞춰 키아트를 다시 그리고, 같은 리소스를 여러 구간에 쓸 수 있도록 레벨을 재구성했습니다.</p>
+    <p class="retro"><strong>회고</strong> 팀은 프로토타입 검증 단계에서 해산했습니다. 실시간 턴제의 핵심 재미를 일찍 합의하고, 빠진 명세와 일정 위험을 먼저 드러낼 필요가 있었습니다.</p></div></header>
+        <figure class="jrpg-footage"><video width="1720" height="720" controls playsinline preload="none" aria-label="JRPG-MainGame Build 1.4 탐색 플레이" aria-describedby="jrpg-footage-caption" poster="assets/07-1add765f4c.jpg">
+          <source src="assets/08-e674fcefa4.mp4" type="video/mp4">
+        </video><figcaption id="jrpg-footage-caption">JRPG-MainGame · Build 1.4 탐색 플레이</figcaption></figure>
+        <div class="source-links"><a href="https://app.notion.com/p/a723fb583e148301a50d010ae27cdf3b">프로젝트 회고</a></div>
+      </article>
+      <article class="project case" id="mjs" aria-labelledby="mjs-title" data-gallery="mjs">
+        <header class="case-head"><div class="case-heading"><p class="eyebrow">액션 RPG 테크 데모</p>
+          <h3 id="mjs-title">MJS <span class="status-tag is-stopped">중단</span></h3><p class="metadata"><span class="nb">TrueSync 7명 ·</span> <span class="nb">Unreal Engine 5.8 ·</span> <span class="nb">2026년 여름 ·</span> <span class="nb">초기 LD·PM,</span> <span class="nb">이후 PD·PM·LD·QA</span></p>
+          <p class="case-intro sent"><span>전투에서 무엇을 구현할지 개발자와 합의하고, 직접 작성한 기획서를 QA와 작업 관리에 연결했습니다.</span> <span>핵심 전투 시스템은 프로토타입까지 구현했고, 필요한 아트 인력을 구인하지 못해 팀이 해산했습니다.</span></p></div></header>
+        <div class="tab-set" data-tabset="mjs">
+<nav class="case-nav" aria-label="MJS 역할별 기록"><a href="#mjs-design">기획</a>
+<a href="#mjs-pm">PM</a>
+<a href="#mjs-wiki">Wiki</a>
+<a href="#mjs-skill">Skill</a>
+<a href="#mjs-qa">QA</a></nav>
+<section class="case-panel" id="mjs-design" aria-label="MJS 역할별 기록 기획">
+<div class="case-spread"><div class="case-copy"><h4>적을 바꾸는 순간과 전투를 벗어나는 순간</h4><p>여러 적 사이에서 대상을 빠르게 바꾸고, 체력이 낮으면 즉시 락온을 풀 수 있어야 했습니다. 자동 타게팅이 이탈을 막지 않도록 개발자와 조건을 맞춘 뒤 타게팅·카메라 기획서 초안을 쓰고 기본 수치를 조정했습니다.</p><div class="source-links"><a href="https://drive.google.com/file/d/1OfV9UOjAHtJtNlvK9ZoeXCmqaAwdweZ_/view">타게팅 기획서</a>
+<a href="https://app.notion.com/p/97f3fb583e14822e97920180e4923c56#a023fb583e1482dea803812aaec0c900">예외 조건 협의 기록</a></div></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="더미 적을 향한 캐릭터와 타게팅 표식 확대">
+      <img width="1920" height="1080" loading="lazy" decoding="async" src="assets/09-12d145c96a.webp" alt="더미 적을 향한 캐릭터와 타게팅 표식">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>타게팅 프로토타입 영상 발췌 · 더미 적과 대상 표식</figcaption>
+  </figure></div></div>
+</section>
+<section class="case-panel" id="mjs-pm" aria-label="MJS 역할별 기록 PM">
+<div class="case-spread dashboard-record dashboard-first"><div class="case-copy"><h4>개인 작업과 일정을 한 화면에서 확인했습니다</h4><p>할당된 작업의 진행 상태와 목표일을 보고, 옆의 달력에서 회의 일정을 확인했습니다.</p></div><div class="case-media"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="MJS 개인 작업 화면의 상태별 작업 차트, 할당 작업 목록과 회의 달력 확대">
+    <img width="2560" height="1392" loading="lazy" decoding="async" src="assets/10-6ca5464f70.png" alt="MJS 개인 작업 화면의 상태별 작업 차트, 할당 작업 목록과 회의 달력"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>개인 작업 화면 · 진행 중인 QA 일감 「P0 Exit Criteria / Smoke Test 기준 확정」의 목표일은 7월 25일로 표시됩니다.</figcaption></figure></div></div>
+<div class="flow-head flow-after"><h4>작업별 완료 기준을 세우고 티켓에 연결했습니다</h4>
+<p class="sent"><span>「[문서화 작업] 타게팅 시스템 관련 문서화」의 담당자는 구용준, 목표 기간은 6월 24–27일입니다.</span> <span>추적표에 <code>UTargetingComponent</code>를 기준으로 갖출 문서를 적고, Notion에서는 작업 티켓과 문서를 서로 연결했습니다.</span></p></div>
+<div class="tracker-sheet"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="MJS P0 추적표의 타게팅 문서화 행과 담당자, 목표일, 완료 기준 확대">
+    <img width="1825" height="537" loading="lazy" decoding="async" src="assets/11-d6d5781d24.png" alt="MJS P0 추적표의 타게팅 문서화 행과 담당자, 목표일, 완료 기준"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>P0 추적표 첫 행 · 구용준, 6월 24–27일. 완료 기준은 UTargetingComponent에 맞춘 타게팅 문서 세트입니다.</figcaption></figure></div>
+<div class="mjs-pair"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="타게팅 문서화 티켓의 담당자, 목표 기간, 진행 상태와 관련 문서 확대">
+    <img width="964" height="862" loading="lazy" decoding="async" src="assets/12-d90984d154.png" alt="타게팅 문서화 티켓의 담당자 구용준, 6월 24–27일 목표 기간, Complete 상태와 관련 문서"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption class="sent"><span>작업 티켓의 ‘관련 문서’에서 「타게팅 시스템」을 엽니다.</span> <span>티켓에는 담당자와 목표 기간, 최종 상태 <span class="nb">Complete가</span> 보입니다.</span></figcaption></figure><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="DOC HUB 타게팅 시스템 문서의 작업 속성에 연결된 문서화 티켓 확대">
+    <img width="540" height="437" loading="lazy" decoding="async" src="assets/13-da2ec07dca.png" alt="DOC HUB 타게팅 시스템 문서의 작업 속성에 연결된 문서화 티켓"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>DOC HUB 문서의 ‘작업’은 같은 「[문서화 작업] 타게팅 시스템 관련 문서화」 티켓으로 돌아갑니다.</figcaption></figure></div>
+<div class="source-links"><a href="https://app.notion.com/p/97f3fb583e14822e97920180e4923c56#6793fb583e148835fa7f3811b35338623">System Index 추적표</a><a href="https://app.notion.com/p/3893fb583e1481d1abd2cfb6326aae1c">타게팅 문서화 티켓</a><a href="https://drive.google.com/file/d/1OCkIeSqgVfs5GvbqAfcvHvrHPFd8mj0C/view">6월 작업일지</a></div>
+</section>
+<section class="case-panel" id="mjs-wiki" aria-label="MJS 역할별 기록 Wiki">
+<div class="case-spread"><div class="case-copy"><h4>시스템 색인에서 구현 규칙과 테스트 계획을 찾습니다</h4><p>Obsidian에 시스템별 기획서와 QA 계획을 연결했습니다. 타게팅 전환 규칙은 시스템 기획서에, 레벨별 해금과 보상은 진행 문서에 두었습니다.</p><pre class="file-tree" aria-label="위키 대표 경로"><code>docs/ProjectMJS/architecture/
+├─ system-index.md
+├─ 03-system/targeting-system/
+│  └─ targeting-system-gdd.md
+├─ 04-level-design/level-progression.md
+└─ 07-qa-telemetry/p0-test-plan.md</code></pre><div class="source-links"><a href="https://drive.google.com/file/d/1DgNrEslWb9ddkQO-vHVBtnAehUbKwqrl/view">시스템 색인</a></div></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="MJS Obsidian 탐색기의 시스템·레벨·QA 폴더와 문서 연결 그래프 확대">
+      <img width="1921" height="1041" loading="lazy" decoding="async" src="assets/14-e1aef19020.webp" alt="MJS Obsidian 탐색기의 시스템·레벨·QA 폴더와 문서 연결 그래프">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>Obsidian 문서 구조 · 왼쪽의 기능별 폴더와 오른쪽의 문서 간 연결</figcaption>
+  </figure></div></div>
+</section>
+<section class="case-panel" id="mjs-skill" aria-label="MJS 역할별 기록 Skill">
+<div class="flow-head"><h4>기획서를 다듬고 발행하는 절차</h4><p><code>ck-production-doc-pipeline</code>에 문서 선택 기준과 변경 이력, Notion 발행 경로를 정했습니다.</p></div>
+    <ol class="workflow"><li><strong>초안과 대상 문서</strong>타게팅·카메라 기획서 초안과 기본값을 작성했습니다. Codex가 태그로 관련 문서를 찾아 작성 규격에 맞게 정리했습니다.</li><li><strong>직접 대조</strong>기획 의도와 규칙, 예외가 유지되는지 확인하고 핵심 수치를 골라 코드와 대조했습니다.</li><li><strong>변경 이력과 발행</strong>버전·변경 요약을 갱신하고 판단 근거를 ADR에 기록했습니다. 승인한 문서를 Codex가 커넥터로 Notion의 Documents Wiki 내 DOC HUB에 게시했습니다.</li></ol><div class="source-links"><a href="https://drive.google.com/file/d/1h8iVL4R5YzG9Ftzu9HAkHD9XH0-1RRh3/view">SKILL.md 원본</a>
+<a href="https://drive.google.com/file/d/1_3mBg7pf1V3z05rn1Ge9xTota-nG7PzW/view">DOC HUB 발행 결정</a></div>
+</section>
+<section class="case-panel" id="mjs-qa" aria-label="MJS 역할별 기록 QA">
+<div class="case-spread"><div class="case-copy"><h4>기획 단계부터 테스트 기준을 세우고, 이슈는 재현해 기록했습니다</h4><p>타게팅·카메라 기획서를 쓰면서 엣지 케이스와, 구현 뒤 프로그래머가 확인할 테스트 목록을 따로 정리했습니다. 시스템별 QA 계획은 Obsidian 시스템 색인에서 기획서와 함께 찾을 수 있게 연결했고, P0 단계의 통과 기준과 스모크 테스트 범위를 정하는 일감을 맡았습니다.</p><p>에디터에서 발견한 이슈는 같은 조건으로 반복해 재현 빈도를 확인한 뒤 환경과 순서, 영상을 티켓에 남겼습니다. 더미 마네킹에 하드타게팅을 걸고 전진하면 카메라가 대상 주변을 도는 문제는 3회 모두 재현됐습니다.</p></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="7월 1일 카메라 이슈 티켓의 재현 스텝과 빈도 확대">
+      <img width="906" height="1297" loading="lazy" decoding="async" src="assets/15-88507200b9.webp" alt="7월 1일 카메라 이슈 티켓의 재현 스텝과 빈도">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>7월 1일 이슈 티켓 · 더미 마네킹에 하드타게팅 후 전진, 재현 빈도 3/3</figcaption>
+  </figure></div></div>
+</section>
+</div>
+      </article>
+      <article class="project case" id="limdusk" aria-labelledby="limdusk-title" data-gallery="limdusk">
+        <header class="case-head"><div class="case-heading"><p class="eyebrow">시연 일정과 리소스 검수</p>
+          <h3 id="limdusk-title">Limdusk <span class="status-tag is-shown">전시 완료</span></h3><p class="metadata"><span class="nb">턴제 전략 RPG ·</span> <span class="nb">Unity 6 ·</span> <span class="nb">Anti-Like ·</span> <span class="nb">2026.09 합류 ·</span> <span class="nb">QA 담당·PM 보조</span></p>
+          <p class="case-intro">덱을 구성해 전투하는 게임에 2학기부터 참여했습니다. 빌드 실행, 로비 진입, 전투 진행과 종료를 직접 플레이하며 확인할 조건을 정하고, 시연에 필요한 리소스의 <span class="nb">제작·반영·검수를</span> 추적했습니다.</p></div><figure class="evidence gameplay"><div class="gameplay-frame">
+<a class="gameplay-poster" href="https://www.youtube.com/watch?v=CrTouoRvQN0" aria-label="Limdusk 게임 플레이 영상 재생">
+<img id="lim-poster-image" width="1920" height="1080" loading="lazy" decoding="async" src="assets/16-537f3a9aec.png" alt="사막 철길의 전투 격자와 카드, 전투 개시 버튼"><span class="gameplay-play" aria-hidden="true">▶</span></a></div>
+<figcaption><span>Limdusk 게임 플레이 영상</span><span class="gameplay-actions"><a href="https://www.youtube.com/watch?v=CrTouoRvQN0">YouTube에서 보기</a><button type="button" data-enlarge data-image-id="lim-poster-image" disabled>포스터 확대</button></span></figcaption></figure></header>
+        <div class="tab-set" data-tabset="lim">
+<nav class="case-nav" aria-label="Limdusk 작업 기록"><a href="#lim-pm">PM</a>
+<a href="#lim-wiki">Wiki</a>
+<a href="#lim-skill">Skill</a></nav>
+<section class="case-panel" id="lim-pm" aria-label="Limdusk 작업 기록 PM">
+<div class="case-spread"><div class="case-copy"><h4>마감일이 비어 있는 작업부터 확인했습니다</h4><p>파트 리드와 시연 일정과 작업 순서를 맞추고, 백로그에 마일스톤과 리소스를 연결했습니다. 10월 13일에는 담당자가 있는 작업 중 62건에 마감일이 없었습니다. 대시보드의 목록에서 작업별 담당자와 상태를 확인했습니다.</p><div class="source-links"><a href="https://app.notion.com/p/3f83fb583e148155a109d3d6a0220d83">10월 13일 운영 기록</a></div></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="Notion BackLog 관리자 페이지 확대">
+      <img width="1920" height="979" loading="lazy" decoding="async" src="assets/17-da62446345.png" alt="Notion BackLog 관리자 페이지. 마감일 미등록 작업 62건, 할당된 작업 진행도, 할당되지 않은 작업 비율과 지연 작업 목록, 팀원별 작업 현황이 보인다">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>BackLog 관리자 페이지 · 마감일 미등록 작업 62건과 할당된 작업 진행도 60.00%. 아래에는 지연 작업 목록, 마감일 미등록 작업 목록, 팀원별 작업 현황이 표시됩니다.</figcaption>
+  </figure><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="Notion Milestone 관리자 페이지 확대">
+      <img width="1920" height="975" loading="lazy" decoding="async" src="assets/18-1e2bd9eda4.png" alt="Notion Milestone 관리자 페이지. 왼쪽에 M1부터 M4까지 마일스톤별 작업과 진행률, 오른쪽에 작업 사이의 선후 관계를 이은 타임라인이 보인다">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>Milestone 관리자 페이지 · 왼쪽은 M1–M4 마일스톤별 작업과 진행률, 오른쪽은 주차별 작업을 선후 관계로 이은 타임라인입니다.</figcaption>
+  </figure></div></div>
+</section>
+<section class="case-panel" id="lim-wiki" aria-label="Limdusk 작업 기록 Wiki">
+<div class="case-spread"><div class="case-copy"><h4>프로젝트 색인에서 원문과 구현 근거까지 따라갑니다</h4>
+<p>Dropbox의 기획서·Master 표·리소스와 Unity 코드 판본을 출처로 남겼습니다. 프로젝트 색인은 11개 기능 세트와 파트별 설계를 안내하고, <code>_index</code>의 팀 규칙과 <code>_templates</code>의 양식은 문서 이름·버전·링크를 맞추는 기준이었습니다.</p>
+<p>기능별로 VIS에는 의도, PRD에는 요구사항과 수용 기준, GDD에는 규칙·예외, TDD에는 구현 방식을 담았습니다. 시스템별 문서에서 파트 간 데이터 계약, 리소스 체크리스트, QA 계획과 증거 등록부로 이어집니다.</p>
+</div><div class="case-media"><figure class="evidence"><button type="button" class="image-button" data-enlarge disabled aria-label="Obsidian 전역 그래프와 펼쳐진 _index, _templates, AntiLike/architecture 문서 트리 확대">
+    <img width="1920" height="1033" loading="lazy" decoding="async" src="assets/19-56ef9ae027.jpg" alt="Obsidian 전역 그래프와 펼쳐진 _index, _templates, AntiLike/architecture 문서 트리"><span class="zoom-label" aria-hidden="true">확대</span></button><figcaption>완료보고서에 남긴 Obsidian 전역 그래프 · 왼쪽은 펼친 폴더 트리이고 오른쪽의 점은 문서, 선은 문서 사이의 참조입니다.</figcaption></figure></div></div>
+<div class="case-spread wiki-example"><div class="case-copy"><h4>전투 문서에서 확인한 범위</h4>
+<p>기획과 코드가 다른 부분은 SearchLog에 조사 기록과 열린 질문으로 남겼습니다. 결정 이유는 ADR에, 바꾼 내용과 판본은 ChangeLog에 기록했습니다.</p>
+<p>9월 8일 가드·샷건·나이프의 기획값을 Unity 코드 판본 <code>11547613</code>과 대조했습니다. 11월 8일 전투 GDD v0.15.0에는 문서 검토 상태, 부분 구현, 빌드 실행 미검증이 따로 남아 있습니다.</p>
+<p class="archive-note">그래프는 운영 당시의 화면입니다. 보관본에는 9월 문서 12개와 11월에 추가한 프로젝트 레코드 1개가 남아 있습니다.</p></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="왼쪽 BetterDev 문서 허브의 전투 파라미터 조사 기록과 오른쪽 같은 SearchLog의 코드 대조 결과 확대">
+      <img width="1920" height="1080" loading="lazy" decoding="async" src="assets/20-74263795ed.png" alt="왼쪽 BetterDev 문서 허브의 전투 파라미터 조사 기록과 오른쪽 같은 SearchLog의 코드 대조 결과">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>BetterDev 문서 허브에서 연 9월 8일 SearchLog · 가드·나이프·샷건의 기획값을 Unity 코드 판본 11547613과 정적으로 대조했습니다. 조사 기록에는 Unity 실행·빌드·테스트를 생략했다고 적혀 있습니다.</figcaption>
+  </figure></div></div>
+</section>
+<section class="case-panel" id="lim-skill" aria-label="Limdusk 작업 기록 Skill">
+<div class="case-spread"><div class="case-copy"><h4>스테이지 진입에 쓰이는 필드를 원문과 대조했습니다</h4><p>문서·프레젠테이션·스프레드시트 Skill로 Dropbox의 스테이지·타일·스킬 기획서를 읽고, 프로젝트의 GDD·TDD 양식에 맞춰 정리했습니다.</p><p>스테이지 진입에 쓰이는 필드와 참조 관계를 SearchLog에 표와 UML로 남겼습니다. 필드명·값·설명을 원문과 직접 대조하고, <code>Stage_MapList</code>가 가리키는 레벨디자인 목록의 저장 구조는 확인 질문으로 남겼습니다.</p><div class="source-links"><a href="https://app.notion.com/p/3dc3fb583e14800d94a4f8dd854b248b">SearchLog 작업일지</a></div></div><div class="case-media"><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="10월 29일 Obsidian Skill 색인에 기록된 사용 도구와 문서 검사 규칙 확대">
+      <img width="1920" height="1033" loading="lazy" decoding="async" src="assets/21-e28a651c52.webp" alt="10월 29일 Obsidian Skill 색인에 기록된 사용 도구와 문서 검사 규칙">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>10월 29일 Skill 색인 · 원문을 읽는 도구, 작성 양식, 버전·링크 검사 도구</figcaption>
+  </figure><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="스테이지 진입 조사 기록의 데이터 참조 관계도 확대">
+      <img width="1920" height="1033" loading="lazy" decoding="async" src="assets/22-26e4775ca3.webp" alt="스테이지 진입 조사 기록의 데이터 참조 관계도">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>스테이지 진입 SearchLog · Stage_MapList와 구조 미정인 레벨디자인 목록의 참조 관계</figcaption>
+  </figure></div></div>
+</section>
+</div>
+      </article>
+      <article class="project case" id="luna" aria-labelledby="luna-title" data-gallery="luna">
+        <header class="case-head"><div class="case-heading"><p class="eyebrow">스토리 분기 QA</p>
+          <h3 id="luna-title">Project:Luna</h3><p class="metadata"><span class="nb">사이버펑크 바텐더 게임 ·</span> <span class="nb">12인 팀 ·</span> <span class="nb">서포터</span></p>
+          <div class="trailer trailer-top"><a href="https://www.youtube.com/watch?v=HUIE3sKFfqw">[Project LUNA] Demo Trailer</a></div>
+          <p class="case-intro sent intro-wide"><span>스토리 분기마다 선행 대화를 다시 거쳐야 했습니다.</span> <span>분기를 반복 실행하는 조건과, 원하는 대사·선택지로 이동하거나 실패한 스텝을 찾기 위해 AI로 도구를 만들어, 리소스 검수, 회귀/반복 테스트를 진행하거나, 실패한 스텝을 <span class="nb">기록에서 찾을 수 있게 했습니다.</span></span></p></div></header>
+        <figure id="luna-live" style="margin-block-start:1.4rem">
+          <video width="2470" height="884" controls preload="none" playsinline
+            aria-labelledby="luna-live-title" aria-describedby="luna-live-caption"
+            title="Day 1 분기 A/B 실제 실행 · Unity Game과 Story Regression Workbench"
+            style="display:block;width:100%;height:auto;aspect-ratio:2470/884;object-fit:contain;border-radius:6px;background:var(--night)"
+            poster="assets/23-895680ea69.jpg">
+            <source src="assets/24-e7b368d28e.mp4" type="video/mp4">
+            Day 1 분기 A/B의 실제 실행 순서와 결과는 아래 설명에서 확인할 수 있습니다.
+          </video>
+          <figcaption><strong id="luna-live-title">Day 1 분기 A/B 실제 실행</strong> · 2026.12.01 · <span class="nb">Story Regression Workbench v0.13.0</span>
+            <span id="luna-live-caption" class="caption-steps"><span>0:02 오른쪽 Workbench에서 ‘테스트 실행’을 누르면 Unity가 Play 모드로 들어갑니다.</span> <span>1:35 왼쪽 Game 창에 선택지가 뜨고 선택에 따른 대사가 이어집니다.</span> <span>3:16 같은 작업의 결과에서 A·B 두 회차 모두 통과한 것을 확인합니다.</span></span>
+          </figcaption>
+        </figure>
+        <p class="clip-origin"><strong>실제 실행 기록으로 재구성</strong> · 0.12.7 배포 가이드의 11월 12일 화면과 11월 13일·16일의 별도 실행 기록을 사용했습니다.</p><div class="luna-slots"><section class="luna-slot" id="luna-run" data-luna-slot="run"><h4>실행</h4>
+      <!-- LUNA_MEDIA_RUN_START -->
+      <figure class="clip">
+      <video controls playsinline preload="metadata" width="1600" height="900" aria-label="실행 · 실제 실행 기록으로 재구성" aria-describedby="clip-caption-run" poster="assets/25-ae9fa723a6.webp">
+        <source src="assets/26-ab5f7221ce.mp4" type="video/mp4">
+        <track kind="captions" label="한국어" srclang="ko" src="assets/27-2629bff9c5.vtt">
+        아래의 정지 화면과 장면별 설명에서 실행 기록을 확인할 수 있습니다.
+      </video>
+      <figcaption id="clip-caption-run">Day 1의 A·B 경로를 실행합니다. 선택지와 다음 대사를 캡처한 11월 13일 작업은 두 회차 모두 통과했습니다.</figcaption></figure>
+      <!-- LUNA_MEDIA_RUN_END --></section><section class="luna-slot" id="luna-navigation" data-luna-slot="navigation"><h4>장면 이동</h4>
+      <!-- LUNA_MEDIA_NAVIGATION_START -->
+      <figure class="clip">
+      <video controls playsinline preload="metadata" width="1600" height="900" aria-label="장면 이동 · 실제 실행 기록으로 재구성" aria-describedby="clip-caption-navigation" poster="assets/28-18c67ff6b5.webp">
+        <source src="assets/29-d33ccb307d.mp4" type="video/mp4">
+        <track kind="captions" label="한국어" srclang="ko" src="assets/30-e6315c8d8e.vtt">
+        아래의 정지 화면과 장면별 설명에서 실행 기록을 확인할 수 있습니다.
+      </video>
+      <figcaption id="clip-caption-navigation">Day 1 바의 첫 선택지로 이동한 시작·완료 로그와, 거리 대사로 이동한 별도 미리보기 화면을 확인합니다.</figcaption></figure>
+      <!-- LUNA_MEDIA_NAVIGATION_END --></section><section class="luna-slot" id="luna-error" data-luna-slot="error"><h4>오류 기록</h4>
+      <!-- LUNA_MEDIA_ERROR_START -->
+      <figure class="clip">
+      <video controls playsinline preload="metadata" width="1600" height="900" aria-label="오류 기록 · 실제 실행 기록으로 재구성" aria-describedby="clip-caption-error" poster="assets/31-fb03b83440.webp">
+        <source src="assets/32-e950dcba02.mp4" type="video/mp4">
+        <track kind="captions" label="한국어" srclang="ko" src="assets/33-f1a30d515d.vtt">
+        아래의 정지 화면과 장면별 설명에서 실행 기록을 확인할 수 있습니다.
+      </video>
+      <figcaption id="clip-caption-error">11월 12일의 Powder 프리팹 누락과 11월 16일의 서빙 시간 초과를 구분해, 마지막 관측 위치와 원본 JSON을 확인합니다.</figcaption></figure>
+      <!-- LUNA_MEDIA_ERROR_END --></section></div><details class="clip-detail" id="luna-scenes"><summary>정지 화면과 장면별 설명</summary><div class="scene-grid"><section><h5>실행</h5><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="Day 1 첫 분기에서 선택지 A와 B를 각각 실행한 결과 확대">
+      <img width="1918" height="974" loading="lazy" decoding="async" src="assets/34-49fb528a98.webp" alt="Day 1 첫 분기에서 선택지 A와 B를 각각 실행한 결과">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>11월 12일 가이드 화면 · Day 1 첫 분기 · 두 회차의 결과가 통과 2회, 실패 0회로 표시됩니다.</figcaption>
+  </figure><ol class="clip-transcript"><li><strong>프로필에서 테스트 실행</strong> Day 1 첫 분기를 고르면 A·B 경로의 기대값과 실행 버튼이 보입니다.</li>
+<li><strong>실행 중인 위치 확인</strong> 작업 500a8b8c의 실행 화면에 경과 시간 47초와 현재 스텝이 표시됩니다.</li>
+<li><strong>게임에 표시된 첫 선택지</strong> 다음 날 보존된 Day 1 실행에서 UI 검사가 두 선택지를 캡처했습니다.</li>
+<li><strong>A 경로로 이어진 대사</strong> 첫 번째 답을 고른 뒤 루나가 “그 칵테일이 올드 패션드였나요?”라고 묻습니다.</li>
+<li><strong>A·B 경로의 최종 결과</strong> 같은 작업에서 A와 B를 한 번씩 실행했고 두 회차 모두 통과했습니다.</li></ol></section><section><h5>장면 이동</h5><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="대사·선택지 Point를 검색하고 선택하는 장면 이동 탭 확대">
+      <img width="1918" height="974" loading="lazy" decoding="async" src="assets/35-627cf21e21.webp" alt="대사·선택지 Point를 검색하고 선택하는 장면 이동 탭">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>11월 12일 가이드 화면 · 장면 이동 탭 · Day 1 바에서 선택한 83번 선택지와 ‘이 Point로 게임 이동’ 버튼이 보입니다.</figcaption>
+  </figure><ol class="clip-transcript"><li><strong>첫 선택지를 Point로 지정</strong> Day 1 바의 첫 선택지를 고르면 ‘이 Point로 게임 이동’ 버튼이 나타납니다.</li>
+<li><strong>이동 시작과 도착 확인</strong> Workbench 로그에 같은 선택지의 이동 시작과 완료가 22초 간격으로 남았습니다.</li>
+<li><strong>거리 대사에 도착한 게임 화면</strong> 별도 이동 기록에서는 거리의 첫 대사 “뭐야.”가 게임 화면에 표시됐습니다.</li></ol></section><section><h5>오류 기록</h5><figure class="evidence">
+    <button type="button" class="image-button" data-enlarge disabled aria-label="Day 3 첫 분기 준비 실패의 마지막 위치와 누락된 조주 프리팹 확대">
+      <img width="1918" height="974" loading="lazy" decoding="async" src="assets/36-92cdc424a2.webp" alt="Day 3 첫 분기 준비 실패의 마지막 위치와 누락된 조주 프리팹">
+      <span class="zoom-label" aria-hidden="true">확대</span>
+    </button>
+    <figcaption>11월 12일 가이드 화면 · Day 3 첫 분기 준비 실패 · 마지막 스텝과 조주 3단계의 Powder 프리팹 누락이 함께 기록됐습니다.</figcaption>
+  </figure><ol class="clip-transcript"><li><strong>11월 12일의 조주 준비 실패</strong> Day 3 첫 분기에 앞서 조주 3단계에서 멈췄습니다. Powder 기믹 프리팹이 빠져 있었습니다.</li>
+<li><strong>회차에 연결된 증거</strong> 같은 회차에 결과 JSON과 이벤트·입력을 담은 capture.json 링크가 남았습니다.</li>
+<li><strong>11월 16일의 서빙 시간 초과</strong> 별도 실행에서는 서빙 입력을 기다리다 PROFILE_TIMEOUT이 기록됐습니다.</li>
+<li><strong>마지막으로 관측한 스텝</strong> 마지막 기록은 bar_29 실행 직전입니다. 목표 분기의 시작점에는 도달하지 못했습니다.</li></ol></section></div></details>
+      </article>
     </section>
 
 </main>
