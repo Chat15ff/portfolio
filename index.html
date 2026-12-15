@@ -734,7 +734,7 @@ h4 {
 .clip-origin + .luna-slots { margin-top: .85rem; }
 .clip video { aspect-ratio: 16 / 9; border-radius: 6px; background: var(--night); }
 .clip-detail { border-top: 1px solid var(--line); margin-top: .85rem; }
-.clip-detail summary {
+.clip-detail summary, .clip-detail-title {
   padding: .55rem 0;
   min-height: 44px;
   color: var(--accent-dark);
@@ -743,6 +743,7 @@ h4 {
   font-size: .89rem;
 }
 .clip-detail summary:hover { text-decoration: underline; }
+.clip-detail-title { display: flex; align-items: center; margin: 0; cursor: default; }
 .clip-transcript { padding-inline-start: 1.35rem; font-size: .9rem; line-height: 1.65; }
 .clip-transcript li + li { margin-top: .45rem; }
 .provenance, .usage-note { color: var(--muted); font-size: .93rem; margin-top: .95rem; }
@@ -1740,7 +1741,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         아래의 정지 화면과 장면별 설명에서 실행 기록을 확인할 수 있습니다.
       </video>
       <figcaption id="clip-caption-error">Powder 프리팹 누락과 서빙 시간 초과를 구분해, 마지막 관측 위치와 원본 JSON을 확인합니다.</figcaption></figure>
-      <!-- LUNA_MEDIA_ERROR_END --></section></div><details class="clip-detail" id="luna-scenes"><summary>정지 화면과 장면별 설명</summary><div class="scene-grid"><section><h5>실행</h5><figure class="evidence">
+      <!-- LUNA_MEDIA_ERROR_END --></section></div><div class="clip-detail" id="luna-scenes"><h4 class="clip-detail-title">정지 화면과 장면별 설명</h4><div class="scene-grid"><section><h5>실행</h5><figure class="evidence">
     <button type="button" class="image-button" data-enlarge disabled aria-label="Day 1 첫 분기에서 선택지 A와 B를 각각 실행한 결과 확대">
       <img width="1918" height="974" loading="lazy" decoding="async" src="assets/34-49fb528a98.webp" alt="Day 1 첫 분기에서 선택지 A와 B를 각각 실행한 결과">
       <span class="zoom-label" aria-hidden="true">확대</span>
@@ -1767,7 +1768,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </figure><ol class="clip-transcript"><li><strong>조주 준비 실패</strong> Day 3 첫 분기에 앞서 조주 3단계에서 멈췄습니다. Powder 기믹 프리팹이 빠져 있었습니다.</li>
 <li><strong>회차에 연결된 증거</strong> 같은 회차에 결과 JSON과 이벤트·입력을 담은 capture.json 링크가 남았습니다.</li>
 <li><strong>서빙 시간 초과</strong> 별도 실행에서는 서빙 입력을 기다리다 PROFILE_TIMEOUT이 기록됐습니다.</li>
-<li><strong>마지막으로 관측한 스텝</strong> 마지막 기록은 bar_29 실행 직전입니다. 목표 분기의 시작점에는 도달하지 못했습니다.</li></ol></section></div></details>
+<li><strong>마지막으로 관측한 스텝</strong> 마지막 기록은 bar_29 실행 직전입니다. 목표 분기의 시작점에는 도달하지 못했습니다.</li></ol></section></div></div>
       </article>
     </section>
 
